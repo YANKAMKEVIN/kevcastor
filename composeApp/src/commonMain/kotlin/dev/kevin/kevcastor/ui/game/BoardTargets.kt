@@ -1,19 +1,17 @@
 package dev.kevin.kevcastor.ui.game
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.IntOffset
@@ -26,6 +24,7 @@ import dev.kevin.kevcastor.resources.island_done
 import dev.kevin.kevcastor.resources.island_label
 import dev.kevin.kevcastor.resources.island_open
 import dev.kevin.kevcastor.resources.island_over
+import dev.kevin.kevcastor.resources.link_action
 import dev.kevin.kevcastor.resources.link_label
 import dev.kevin.kevcastor.scene.BoardGeometry
 import dev.kevin.kevcastor.ui.components.CastorIcons
@@ -37,7 +36,8 @@ import kotlin.math.roundToInt
 
 /**
  * Les éléments que lisent les lecteurs d'écran (et les parcours automatisés) : chaque île avec son
- * compte, et chaque passage entre deux îles, qu'un toucher fait aussi tourner (0, 1, 2 ponts).
+ * compte, et chaque passage entre deux îles, dont l'action d'accessibilité fait tourner les ponts
+ * (0, 1, 2) sans avoir à glisser. Aucun n'arrête le doigt : le geste reste au plateau.
  */
 @Composable
 fun BoardTargets(
@@ -73,7 +73,7 @@ fun BoardTargets(
     }
 }
 
-/** Le couloir entre deux îles, hors de leurs zones tactiles (qui servent à glisser). */
+/** Le couloir entre deux îles, hors de leurs zones tactiles, pour les lecteurs d'écran. */
 @Composable
 private fun LinkTarget(
     link: Link,
@@ -90,18 +90,23 @@ private fun LinkTarget(
     val height = if (link.horizontal) 2 * half else b.y - a.y - 2 * g.touchRadius
     if (width <= 0f || height <= 0f) return
     val label = pluralStringResource(Res.plurals.link_label, count, link.a + 1, link.b + 1, count)
+    val action = stringResource(Res.string.link_action)
     val density = LocalDensity.current
     Box(
         Modifier
             .offset { IntOffset(left.roundToInt(), top.roundToInt()) }
             .size(with(density) { width.toDp() }, with(density) { height.toDp() })
             .testTag("liaison-${link.id}")
-            .semantics { contentDescription = label }
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                role = Role.Button,
-            ) { onEvent(GameEvent.LinkTapped(link.id)) },
+            .semantics {
+                contentDescription = label
+                customActions =
+                    listOf(
+                        CustomAccessibilityAction(action) {
+                            onEvent(GameEvent.LinkTapped(link.id))
+                            true
+                        },
+                    )
+            },
     )
 }
 

@@ -48,6 +48,7 @@
         <item quantity="one">Passage entre l’île %1$d et l’île %2$d : %3$d pont</item>
         <item quantity="other">Passage entre l’île %1$d et l’île %2$d : %3$d ponts</item>
     </plurals>
+    <string name="link_action">Poser ou retirer un pont</string>
     <string name="tool_undo">Annuler</string>
     <string name="tool_hint">Indice</string>
     <string name="tool_restart">Rejouer</string>
