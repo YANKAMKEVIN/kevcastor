@@ -38,6 +38,30 @@ class Bounds(
         return true
     }
 
+    /**
+     * Vrai si l'étang ne peut plus être d'un seul tenant : même en posant tous les ponts encore
+     * permis, des îles resteraient coupées des autres.
+     */
+    fun isCut(): Boolean {
+        val seen = BooleanArray(level.islands.size)
+        val stack = ArrayDeque<Int>()
+        stack += 0
+        seen[0] = true
+        var reached = 1
+        while (stack.isNotEmpty()) {
+            val island = stack.removeLast()
+            for (id in level.linksOf[island]) {
+                val next = level.other(id, island)
+                if (hi[id] > 0 && !seen[next]) {
+                    seen[next] = true
+                    reached++
+                    stack += next
+                }
+            }
+        }
+        return reached < level.islands.size
+    }
+
     private fun closeCrossings(linkId: Int): Boolean {
         var changed = false
         for (other in level.crossings[linkId]) {

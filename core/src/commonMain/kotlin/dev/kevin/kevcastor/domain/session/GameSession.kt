@@ -5,7 +5,6 @@ import dev.kevin.kevcastor.domain.model.Level
 import dev.kevin.kevcastor.domain.model.MoveResult
 import dev.kevin.kevcastor.domain.model.Status
 import dev.kevin.kevcastor.domain.rules.Rules
-import dev.kevin.kevcastor.domain.solver.Solver
 
 /** Partie en cours, telle qu'on la sauvegarde : les liaisons touchées dans l'ordre et l'aide utilisée. */
 data class SavedRun(
@@ -66,12 +65,12 @@ class GameSession(
         return cycle(link.id)
     }
 
-    fun undo(): Boolean {
-        if (!canUndo) return false
+    /** Annule le dernier geste. Renvoie la liaison qui a changé, ou `null` s'il n'y a rien à annuler. */
+    fun undo(): Int? {
+        if (!canUndo) return null
         state = history.removeAt(history.lastIndex)
-        played.removeAt(played.lastIndex)
         undos++
-        return true
+        return played.removeAt(played.lastIndex)
     }
 
     fun restart() {
@@ -84,21 +83,21 @@ class GameSession(
 
     fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
 
-    /** Vrai si les ponts posés ne peuvent plus mener à la solution. */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean = !Solver.canComplete(state, budget)
-
-    /** Compte un indice demandé (il coûte une étoile). */
+    /** Compte un indice demandé (les étoiles en dépendent). */
     fun useHint() {
         hints++
     }
 
-    /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
+    /** Étoiles d'une victoire : 3 sans indice, 2 avec un ou deux, 1 au-delà. */
     fun stars(): Int =
         when {
-            hints == 0 && undos == 0 -> 3
-            hints == 0 -> 2
+            hints == 0 -> 3
+            hints <= 2 -> 2
             else -> 1
         }
+
+    /** Vrai si rien n'a été défait : ni annulation, ni pont retiré. */
+    fun isClean(): Boolean = undos == 0 && played.size == state.totalBridges
 
     /**
      * Une très longue partie est réécrite au plus court : seuls les gestes utiles à la position
@@ -117,6 +116,8 @@ class GameSession(
             }
         }
         state = rebuilt
+        // L'historique réécrit ne dit plus que des ponts ont été défaits : on le retient autrement.
+        undos = maxOf(undos, 1)
     }
 
     companion object {

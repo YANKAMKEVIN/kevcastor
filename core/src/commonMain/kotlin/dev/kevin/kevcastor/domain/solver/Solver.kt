@@ -58,7 +58,7 @@ object Solver {
 
         fun run(bounds: Bounds) {
             if (found.size >= limit || ++nodes > budget) return
-            if (!bounds.propagate()) return
+            if (!bounds.propagate() || bounds.isCut()) return
             if (bounds.isFixed) {
                 val bridges = bounds.lo.toList()
                 if (Rules.components(GameState(level, bridges, Status.PLAYING)).size == 1) found += bridges

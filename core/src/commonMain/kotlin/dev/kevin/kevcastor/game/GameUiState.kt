@@ -2,12 +2,11 @@ package dev.kevin.kevcastor.game
 
 import dev.kevin.kevcastor.domain.campaign.Feature
 import dev.kevin.kevcastor.domain.campaign.Lesson
-import dev.kevin.kevcastor.domain.model.Blocker
+import dev.kevin.kevcastor.domain.model.Fault
 import dev.kevin.kevcastor.domain.model.GameState
-import dev.kevin.kevcastor.domain.model.LossReason
 import dev.kevin.kevcastor.domain.session.Hint
 
-/** Ce qu'on joue : un niveau de la route, ou le départ du jour. */
+/** Ce qu'on joue : un niveau de la rivière, ou l'étang du jour. */
 sealed interface GameMode {
     data class Route(
         val number: Int,
@@ -28,48 +27,68 @@ sealed interface Overlay {
         val stars: Int,
         /** Numéro du titre de victoire (ils changent à chaque fois). */
         val title: Int,
-        /** Niveaux restants avant le prochain coffre (route seulement). */
+        /** Ponts de l'étang terminé, et ce que le joueur a utilisé : la phrase de victoire les nomme. */
+        val bridges: Int,
+        val hints: Int,
+        /** Vrai si aucun pont n'a été retiré ni annulé. */
+        val clean: Boolean,
+        /** Niveaux restants avant le prochain coffre (rivière seulement). */
         val toChest: Int,
-        /** Gare dont le coffre vient de s'ouvrir, ou -1. */
+        /** Étang dont le coffre vient de s'ouvrir, ou -1. */
         val chest: Int,
         /** Nouveauté qui arrive au niveau suivant. */
         val unlocks: Feature?,
-        /** Série de jours après ce départ du jour, ou 0 sur la route. */
+        /** Série de jours après cet étang du jour, ou 0 sur la rivière. */
         val streak: Int,
-    ) : Overlay
-
-    data class Lost(
-        val reason: LossReason,
     ) : Overlay
 }
 
-/** Un minibus touché alors qu'il est bloqué : l'écran montre par quoi. */
-data class BlockedTap(
-    val busId: Int,
-    val by: Blocker,
-    /** Change à chaque toucher, pour rejouer l'effet. */
+/** Un pont refusé parce qu'il en croiserait un autre : l'écran montre lequel. */
+data class BlockedMove(
+    val linkId: Int,
+    /** Le pont déjà posé qui barre le passage. */
+    val crossing: Int,
+    /** Change à chaque refus, pour rejouer l'effet. */
     val stamp: Int,
+)
+
+/** Le geste que montre la main du tutoriel : glisser de l'île [from] à l'île [to]. */
+data class Pointer(
+    val from: Int,
+    val to: Int,
 )
 
 data class GameUiState(
     val mode: GameMode,
     val game: GameState,
     val canUndo: Boolean = false,
-    /** La position ne peut plus être gagnée : le bouton Annuler se signale. */
-    val deadEnd: Boolean = false,
+    /** Règles enfreintes en ce moment (île surchargée, groupe coupé du reste), expliquées sous le plateau. */
+    val faults: List<Fault> = emptyList(),
     val hint: Hint? = null,
-    val blocked: BlockedTap? = null,
+    val blocked: BlockedMove? = null,
     val lesson: Lesson? = null,
-    /** Minibus montré par la main du tutoriel. */
-    val pointAt: Int? = null,
+    /** Geste montré par la main du tutoriel. */
+    val pointAt: Pointer? = null,
     val overlay: Overlay = Overlay.None,
-    /** Prochaine nouveauté de la route, annoncée sous le plateau. */
+    /** Prochaine nouveauté de la rivière, annoncée sous le plateau. */
     val upcoming: Feature? = null,
-)
+) {
+    /** Îles servies sur le total : le compteur en haut de l'écran. */
+    val done: Int get() = game.level.islands.count { game.missing(it.id) == 0 }
+
+    val total: Int get() = game.level.islands.size
+}
 
 sealed interface GameEvent {
-    data class BusTapped(
-        val busId: Int,
+    /** Glisser de l'île [from] à sa voisine [to]. */
+    data class Bridge(
+        val from: Int,
+        val to: Int,
+    ) : GameEvent
+
+    /** Toucher directement une liaison (entre deux îles). */
+    data class LinkTapped(
+        val linkId: Int,
     ) : GameEvent
 
     data object UndoClicked : GameEvent
@@ -92,12 +111,13 @@ sealed interface GameEvent {
 
 /** Sons et vibrations du plateau (fournis par l'appli, muets en test). */
 interface BoardFeedback {
-    fun exit()
+    /** Un pont se pose ; [step] vaut 1 pour le premier, 2 pour le second. */
+    fun build(step: Int)
 
-    /** Un voyageur s'assoit ; [step] monte à chaque voyageur du même minibus. */
-    fun hop(step: Int)
+    fun remove()
 
-    fun depart()
+    /** Une île a son compte ; [step] est le nombre d'îles servies, pour faire monter la note. */
+    fun complete(step: Int)
 
     fun blocked()
 
@@ -107,14 +127,12 @@ interface BoardFeedback {
 
     fun win()
 
-    fun lose()
-
     object Silent : BoardFeedback {
-        override fun exit() = Unit
+        override fun build(step: Int) = Unit
 
-        override fun hop(step: Int) = Unit
+        override fun remove() = Unit
 
-        override fun depart() = Unit
+        override fun complete(step: Int) = Unit
 
         override fun blocked() = Unit
 
@@ -123,7 +141,5 @@ interface BoardFeedback {
         override fun hint() = Unit
 
         override fun win() = Unit
-
-        override fun lose() = Unit
     }
 }

@@ -34,7 +34,7 @@ data class IslandPose(
 
 enum class CueKind { BUILD, REMOVE, COMPLETE }
 
-/** Un son à jouer à l'instant [at] ; [step] distingue le premier et le second pont. */
+/** Un son à jouer à l'instant [at] ; [step] : premier ou second pont, ou nombre d'îles servies. */
 data class Cue(
     val at: Long,
     val kind: CueKind,
@@ -77,21 +77,31 @@ class BoardScene(
         move: MoveResult.Moved,
         now: Long,
     ): List<Cue> {
-        from[move.linkId] = move.before
-        to[move.linkId] = move.after
-        changedAt[move.linkId] = now
-        val building = move.after > move.before
-        val duration = if (building) timing.buildMs else timing.removeMs
         val cues = ArrayList<Cue>()
-        cues += Cue(now, if (building) CueKind.BUILD else CueKind.REMOVE, move.after)
-        var end = now + duration
-        for (islandId in move.completed) {
-            popAt[islandId] = now + duration
-            cues += Cue(now + duration, CueKind.COMPLETE)
-            end = now + duration + timing.popMs
+        val end = change(move.linkId, move.before, move.after, now)
+        cues += Cue(now, if (move.after > move.before) CueKind.BUILD else CueKind.REMOVE, move.after)
+        val served = level.islands.count { move.state.missing(it.id) == 0 }
+        for ((rank, islandId) in move.completed.withIndex()) {
+            popAt[islandId] = end
+            cues += Cue(end, CueKind.COMPLETE, served - move.completed.size + rank + 1)
+            settleAt = maxOf(settleAt, end + timing.popMs)
         }
-        settleAt = maxOf(settleAt, end)
         return cues
+    }
+
+    /** Fait passer la liaison [linkId] de [before] à [after] ponts à partir de [now] ; renvoie l'instant de fin. */
+    fun change(
+        linkId: Int,
+        before: Int,
+        after: Int,
+        now: Long,
+    ): Long {
+        from[linkId] = before
+        to[linkId] = after
+        changedAt[linkId] = now
+        val end = now + if (after > before) timing.buildMs else timing.removeMs
+        settleAt = maxOf(settleAt, end)
+        return end
     }
 
     /** Vague de victoire : chaque île rebondit l'une après l'autre, de gauche à droite. */
