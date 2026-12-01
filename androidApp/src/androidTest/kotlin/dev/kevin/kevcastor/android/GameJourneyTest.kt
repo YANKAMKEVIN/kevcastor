@@ -83,8 +83,16 @@ class GameJourneyTest {
     ) {
         rule.waitTag("ile-$from")
         val board = rule.onNodeWithTag("plateau").fetchSemanticsNode().boundsInRoot
-        val start = rule.onNodeWithTag("ile-$from").fetchSemanticsNode().boundsInRoot.center - board.topLeft
-        val end = rule.onNodeWithTag("ile-$to").fetchSemanticsNode().boundsInRoot.center - board.topLeft
+        val start =
+            rule
+                .onNodeWithTag("ile-$from")
+                .fetchSemanticsNode()
+                .boundsInRoot.center - board.topLeft
+        val end =
+            rule
+                .onNodeWithTag("ile-$to")
+                .fetchSemanticsNode()
+                .boundsInRoot.center - board.topLeft
         rule.onNodeWithTag("plateau").performTouchInput { swipe(start, end, SWIPE_MS) }
         rule.waitForIdle()
     }

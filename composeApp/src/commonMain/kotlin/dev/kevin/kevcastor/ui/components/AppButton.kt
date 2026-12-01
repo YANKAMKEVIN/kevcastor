@@ -25,9 +25,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.CastorTheme
+import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.Spacing
 
 /** Les trois rangs de bouton : l'action (turquoise, une seule par écran), le secondaire, le discret. */

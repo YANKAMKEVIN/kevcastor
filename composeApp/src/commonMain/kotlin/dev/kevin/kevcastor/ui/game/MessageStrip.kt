@@ -111,7 +111,15 @@ private fun messageFor(state: GameUiState): Message? {
         state.blocked != null -> Message(stringResource(Res.string.blocked_crossing), Tone.WARNING, CastorIcons.Lock)
         hint != null -> Message(hintText(hint, state.game), Tone.ADVICE, CastorIcons.Hint)
         fault is Fault.TooMany ->
-            Message(stringResource(Res.string.fault_over, state.game.level.islands[fault.islandId].need), Tone.WARNING, null)
+            Message(
+                stringResource(
+                    Res.string.fault_over,
+                    state.game.level.islands[fault.islandId]
+                        .need,
+                ),
+                Tone.WARNING,
+                null,
+            )
         fault is Fault.Isolated -> Message(stringResource(Res.string.fault_cut), Tone.WARNING, null)
         lesson != null -> Message(stringResource(lesson.text), Tone.ADVICE, null)
         upcoming != null ->

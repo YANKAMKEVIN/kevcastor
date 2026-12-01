@@ -28,7 +28,15 @@ fun DrawScope.drawPond(
     val pad = g.cell * 0.18f
     val corner = CornerRadius(g.cell * 0.6f)
     drawRoundRect(CastorColors.WaterDeep, Offset(g.left - pad, g.top - pad), Size(g.pondWidth + 2 * pad, g.pondHeight + 2 * pad), corner)
-    drawRoundRect(CastorColors.Water, Offset(g.left - pad * 0.6f, g.top - pad * 0.6f), Size(g.pondWidth + pad * 1.2f, g.pondHeight + pad * 1.2f), corner)
+    drawRoundRect(
+        CastorColors.Water,
+        Offset(g.left - pad * 0.6f, g.top - pad * 0.6f),
+        Size(
+            g.pondWidth + pad * 1.2f,
+            g.pondHeight + pad * 1.2f,
+        ),
+        corner,
+    )
     // Rides : de petits arcs posés sur une case sur trois, toujours aux mêmes endroits.
     for (x in 0 until level.width) {
         for (y in 0 until level.height) {
@@ -61,7 +69,14 @@ private fun DrawScope.drawReeds(
         val x = base.x + side * i * cell * 0.14f
         val tip = Offset(x + side * cell * 0.08f * i, base.y - side * cell * (0.55f + 0.12f * i))
         drawLine(CastorColors.Reed, Offset(x, base.y), tip, cell * 0.05f, StrokeCap.Round)
-        drawOval(CastorColors.WoodDark, Offset(tip.x - cell * 0.045f, tip.y - side * cell * 0.02f - cell * 0.08f), Size(cell * 0.09f, cell * 0.18f))
+        drawOval(
+            CastorColors.WoodDark,
+            Offset(tip.x - cell * 0.045f, tip.y - side * cell * 0.02f - cell * 0.08f),
+            Size(
+                cell * 0.09f,
+                cell * 0.18f,
+            ),
+        )
     }
 }
 
@@ -102,7 +117,13 @@ fun DrawScope.drawPlank(
     while (d < span) {
         val p = if (link.horizontal) Offset(start.x + d, start.y) else Offset(start.x, start.y + d)
         val half = w * 0.5f
-        val (from, to) = if (link.horizontal) Offset(p.x, p.y - half) to Offset(p.x, p.y + half) else Offset(p.x - half, p.y) to Offset(p.x + half, p.y)
+        val (from, to) =
+            if (link.horizontal) {
+                Offset(p.x, p.y - half) to Offset(p.x, p.y + half)
+            } else {
+                Offset(p.x - half, p.y) to
+                    Offset(p.x + half, p.y)
+            }
         drawLine(CastorColors.WoodDark, from, to, g.cell * 0.025f, alpha = alpha * 0.8f)
         d += step
     }
@@ -139,7 +160,14 @@ fun offsetOf(
     index: Int,
     count: Int,
     d: Float,
-): Float = if (count < 2) 0f else if (index == 0) -d else d
+): Float =
+    if (count < 2) {
+        0f
+    } else if (index == 0) {
+        -d
+    } else {
+        d
+    }
 
 /** Refus : un trait rouge en pointillé là où le pont aurait croisé, qui s'efface. */
 fun DrawScope.drawRefused(

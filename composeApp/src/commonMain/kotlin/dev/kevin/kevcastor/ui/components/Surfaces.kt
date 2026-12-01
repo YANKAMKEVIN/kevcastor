@@ -29,9 +29,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
-import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.CastorTheme
+import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.Spacing
 
 /** Fond de tous les écrans : sable clair qui fonce doucement vers le bas, contenu dans la zone sûre. */

@@ -96,7 +96,11 @@ fun DrawScope.drawBoard(
     preview?.let { drawPreview(g, it, level) }
     marks.drag?.let { if (preview == null) drawRope(g, it.from, it.point) }
     val shown = preview?.after ?: state.game
-    val cut = state.faults.filterIsInstance<Fault.Isolated>().flatMap { it.islands }.toSet()
+    val cut =
+        state.faults
+            .filterIsInstance<Fault.Isolated>()
+            .flatMap { it.islands }
+            .toSet()
     for (island in level.islands) {
         val center = g.center(island).offset()
         if (focus != null && island.id in focus.islands) drawRing(g, center, CastorColors.Sun, glow)

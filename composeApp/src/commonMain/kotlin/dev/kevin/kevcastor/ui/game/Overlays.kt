@@ -30,9 +30,9 @@ import dev.kevin.kevcastor.ui.components.ButtonStyle
 import dev.kevin.kevcastor.ui.components.Mascot
 import dev.kevin.kevcastor.ui.components.Mood
 import dev.kevin.kevcastor.ui.components.Panel
-import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.CastorTheme
+import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 

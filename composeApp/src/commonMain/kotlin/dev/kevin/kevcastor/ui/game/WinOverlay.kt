@@ -62,9 +62,9 @@ import dev.kevin.kevcastor.ui.components.ProgressPill
 import dev.kevin.kevcastor.ui.text.label
 import dev.kevin.kevcastor.ui.text.stageName
 import dev.kevin.kevcastor.ui.text.victoryTitle
-import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.CastorTheme
+import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.Spacing
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.pluralStringResource
@@ -127,30 +127,40 @@ fun WinOverlay(
                 Stars(overlay.stars, shown)
                 Panel(Modifier.widthIn(max = Dimens.menuMaxWidth).fillMaxWidth()) { Rewards(overlay, lines) }
             }
-            Column(
-                Modifier.align(Alignment.TopCenter).offset(y = buttonTop),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Spacing.s),
-            ) {
-                AppButton(
-                    when (mode) {
-                        is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
-                        is GameMode.Daily -> stringResource(Res.string.win_continue)
-                    },
-                    { onEvent(GameEvent.NextClicked) },
-                    Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
-                    ButtonStyle.PRIMARY,
-                )
-                if (mode is GameMode.Route) {
-                    AppButton(
-                        stringResource(Res.string.pause_home),
-                        { onEvent(GameEvent.HomeClicked) },
-                        Modifier.testTag("victoire-accueil"),
-                        ButtonStyle.GHOST,
-                        small = true,
-                    )
-                }
-            }
+            NextButtons(mode, onEvent, Modifier.align(Alignment.TopCenter).offset(y = buttonTop))
+        }
+    }
+}
+
+/** Niveau suivant sous le pouce, et l'accueil en discret. */
+@Composable
+private fun NextButtons(
+    mode: GameMode,
+    onEvent: (GameEvent) -> Unit,
+    modifier: Modifier,
+) {
+    Column(
+        modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.s),
+    ) {
+        AppButton(
+            when (mode) {
+                is GameMode.Route -> stringResource(Res.string.game_level, mode.number + 1)
+                is GameMode.Daily -> stringResource(Res.string.win_continue)
+            },
+            { onEvent(GameEvent.NextClicked) },
+            Modifier.widthIn(min = Dimens.buttonMinWidth).testTag("suivant"),
+            ButtonStyle.PRIMARY,
+        )
+        if (mode is GameMode.Route) {
+            AppButton(
+                stringResource(Res.string.pause_home),
+                { onEvent(GameEvent.HomeClicked) },
+                Modifier.testTag("victoire-accueil"),
+                ButtonStyle.GHOST,
+                small = true,
+            )
         }
     }
 }

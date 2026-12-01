@@ -47,8 +47,22 @@ fun castorTypography(): CastorTypography {
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
     return CastorTypography(
-        display = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 40.sp, lineHeight = 44.sp, color = CastorColors.Sun),
-        title = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 28.sp, lineHeight = 32.sp, color = CastorColors.Ink),
+        display =
+            TextStyle(
+                fontFamily = round,
+                fontWeight = FontWeight.Bold,
+                fontSize = 40.sp,
+                lineHeight = 44.sp,
+                color = CastorColors.Sun,
+            ),
+        title =
+            TextStyle(
+                fontFamily = round,
+                fontWeight = FontWeight.Bold,
+                fontSize = 28.sp,
+                lineHeight = 32.sp,
+                color = CastorColors.Ink,
+            ),
         heading =
             TextStyle(
                 fontFamily = round,

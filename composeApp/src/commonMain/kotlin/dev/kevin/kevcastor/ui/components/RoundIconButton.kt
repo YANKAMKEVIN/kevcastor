@@ -22,8 +22,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
-import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.CastorColors
+import dev.kevin.kevcastor.ui.theme.Dimens
 
 /** Bouton rond à icône (pause, réglages, carnet), cible de 48 dp au moins. */
 @Composable
