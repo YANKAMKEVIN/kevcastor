@@ -6,7 +6,7 @@ import dev.kevin.kevcastor.domain.model.Level
 
 /** L'étang du jour : un niveau par jour, le même pour tout le monde (la graine est le jour). */
 object Daily {
-    private val PARAMS = GenParams(7, 9, islands = 16, doubles = 0.35, maxGuesses = 1)
+    private val PARAMS = GenParams(7, 9, islands = 16, doubles = 0.35, loops = 0.45, maxGuesses = 1, target = 48)
 
     fun level(day: Long): Level = LevelGenerator.generate(PARAMS, DAY_SEED + day)
 

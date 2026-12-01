@@ -78,22 +78,43 @@ object Campaign {
         return base.copy(
             islands = base.islands + step / GROWTH + if (hard) 2 else 0,
             maxGuesses = base.maxGuesses + if (hard && stage >= DEEP_STAGE) 1 else 0,
+            target = target(number),
         )
     }
 
+    /**
+     * Difficulté visée : elle monte d'un cran par niveau, bondit sur les niveaux corsés et redescend
+     * juste après (le répit), pour une courbe en dents de scie qui grimpe.
+     */
+    fun target(number: Int): Int {
+        val n = number.coerceAtMost(LEVELS)
+        val bonus =
+            when {
+                isHard(number) || number > LEVELS -> HARD_BONUS
+                isHard(number - 1) -> -BREATHER
+                else -> 0
+            }
+        return TARGET_START + n * TARGET_SLOPE / TARGET_DIV + bonus
+    }
+
     private const val GROWTH = 3
+    private const val TARGET_START = 14
+    private const val TARGET_SLOPE = 11
+    private const val TARGET_DIV = 10
+    private const val HARD_BONUS = 12
+    private const val BREATHER = 6
     private const val DEEP_STAGE = 4
     private const val SEED_BASE = 9_000L
     private const val SEED_STEP = 101L
 
     private val STAGE_PARAMS =
         listOf(
-            GenParams(5, 5, islands = 5, doubles = 0.2),
-            GenParams(6, 7, islands = 8, doubles = 0.3),
-            GenParams(7, 8, islands = 11, doubles = 0.4),
-            GenParams(7, 9, islands = 14, doubles = 0.4),
-            GenParams(8, 10, islands = 18, doubles = 0.45, maxGuesses = 1),
-            GenParams(9, 11, islands = 23, doubles = 0.5, maxGuesses = 2),
+            GenParams(5, 5, islands = 5, doubles = 0.2, loops = 0.15),
+            GenParams(6, 7, islands = 8, doubles = 0.3, loops = 0.3),
+            GenParams(7, 8, islands = 11, doubles = 0.4, loops = 0.4),
+            GenParams(7, 9, islands = 14, doubles = 0.4, loops = 0.45),
+            GenParams(8, 10, islands = 18, doubles = 0.45, loops = 0.5, maxGuesses = 1),
+            GenParams(9, 11, islands = 23, doubles = 0.5, loops = 0.55, maxGuesses = 2),
         )
 
     private fun pond(
@@ -105,9 +126,9 @@ object Campaign {
     /** Niveaux faits main : un pont, un pont double, le compte de chaque île, puis le croisement interdit. */
     private val HANDMADE: List<Level> =
         listOf(
-            pond(4, 3, Triple(0, 1, 1), Triple(3, 1, 1)),
-            pond(4, 3, Triple(0, 1, 2), Triple(3, 1, 2)),
-            pond(4, 4, Triple(0, 0, 2), Triple(3, 0, 3), Triple(3, 3, 1)),
+            pond(5, 5, Triple(1, 2, 1), Triple(3, 2, 1)),
+            pond(5, 5, Triple(1, 2, 2), Triple(3, 2, 2)),
+            pond(5, 5, Triple(1, 1, 2), Triple(3, 1, 3), Triple(3, 3, 1)),
             pond(5, 5, Triple(0, 2, 1), Triple(4, 2, 3), Triple(2, 0, 2), Triple(2, 4, 1), Triple(4, 0, 3), Triple(4, 4, 2)),
         )
 }

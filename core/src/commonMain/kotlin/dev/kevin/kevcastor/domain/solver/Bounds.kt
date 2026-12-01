@@ -18,11 +18,20 @@ class Bounds(
 
     val isFixed: Boolean get() = lo.indices.all { lo[it] == hi[it] }
 
+    /** Tours de déduction faits par le dernier [propagate] : plus il en faut, plus la chaîne est longue. */
+    var passes: Int = 0
+        private set
+
+    /** Liaisons dont le nombre de ponts n'est pas encore connu. */
+    val open: Int get() = lo.indices.count { lo[it] < hi[it] }
+
     /** Resserre les bornes jusqu'au point fixe. Renvoie faux si la position est contradictoire. */
     fun propagate(): Boolean {
         var changed = true
+        passes = 0
         while (changed) {
             changed = false
+            passes++
             for (id in lo.indices) {
                 if (lo[id] > hi[id]) return false
                 if (lo[id] > 0 && closeCrossings(id)) changed = true

@@ -4,6 +4,7 @@ import dev.kevin.kevcastor.domain.model.Island
 import dev.kevin.kevcastor.domain.model.Level
 import dev.kevin.kevcastor.domain.solver.Solver
 import dev.kevin.kit.random.Mulberry32
+import kotlin.math.abs
 
 /**
  * Paramètres d'un niveau généré : taille de l'étang, nombre d'îles visé, part de ponts doubles et
@@ -14,8 +15,12 @@ data class GenParams(
     val height: Int,
     val islands: Int,
     val doubles: Double = 0.3,
+    /** Chance de fermer une boucle entre deux îles déjà alignées (plus de choix, moins d'évidence). */
+    val loops: Double = 0.0,
     val maxGuesses: Int = 0,
     val minGuesses: Int = 0,
+    /** Difficulté visée (voir [Difficulty]) : parmi les candidats valables, le plus proche l'emporte. 0 : le premier. */
+    val target: Int = 0,
 )
 
 /**
@@ -25,6 +30,7 @@ data class GenParams(
  */
 object LevelGenerator {
     private const val ATTEMPTS = 400
+    private const val CANDIDATES = 24
     private const val GROW_TRIES = 60
     private const val MIN_GAP = 2
 
@@ -34,17 +40,27 @@ object LevelGenerator {
     ): Level {
         val rng = Mulberry32(seed)
         var fallback: Level? = null
-        repeat(ATTEMPTS) {
+        var best: Level? = null
+        var bestGap = Int.MAX_VALUE
+        var found = 0
+        for (attempt in 0 until ATTEMPTS) {
             val level = grow(params, rng)
-            if (level != null && level.islands.size >= params.islands - 1) {
-                val solution = Solver.solve(level)
-                if (solution.isUnique) {
-                    if (solution.guesses in params.minGuesses..params.maxGuesses) return level
-                    if (fallback == null) fallback = level
-                }
+            if (level == null || level.islands.size < params.islands - 1) continue
+            val solution = Solver.solve(level)
+            if (!solution.isUnique) continue
+            if (solution.guesses !in params.minGuesses..params.maxGuesses) {
+                if (fallback == null) fallback = level
+                continue
             }
+            if (params.target == 0) return level
+            val gap = abs(Difficulty.score(level) - params.target)
+            if (gap < bestGap) {
+                best = level
+                bestGap = gap
+            }
+            if (++found >= CANDIDATES || gap == 0) break
         }
-        return checkNotNull(fallback) { "Aucun niveau à solution unique pour $params (graine $seed)" }
+        return checkNotNull(best ?: fallback) { "Aucun niveau à solution unique pour $params (graine $seed)" }
     }
 
     private class Sketch(
@@ -72,6 +88,8 @@ object LevelGenerator {
             needs += 0
             return xs.size - 1
         }
+
+        fun islands(): List<Island> = xs.indices.map { Island(it, xs[it], ys[it], needs[it]) }
     }
 
     private fun grow(
@@ -86,8 +104,29 @@ object LevelGenerator {
             extend(sketch, rng, params.doubles)
         }
         if (sketch.xs.size < 2) return null
-        val islands = sketch.xs.indices.map { Island(it, sketch.xs[it], sketch.ys[it], sketch.needs[it]) }
-        return Level(params.width, params.height, islands)
+        val draft = Level(params.width, params.height, sketch.islands())
+        if (params.loops > 0) close(sketch, draft, rng, params)
+        return Level(params.width, params.height, sketch.islands())
+    }
+
+    /** Ferme des boucles : un pont de plus entre deux îles alignées dont le chemin est encore libre. */
+    private fun close(
+        sketch: Sketch,
+        draft: Level,
+        rng: Mulberry32,
+        params: GenParams,
+    ) {
+        for (link in draft.links) {
+            val a = draft.islands[link.a]
+            val b = draft.islands[link.b]
+            val path = if (link.horizontal) (a.x + 1 until b.x).map { it to a.y } else (a.y + 1 until b.y).map { a.x to it }
+            if (path.isEmpty() || path.any { (x, y) -> sketch.at(x, y) != WATER }) continue
+            if (rng.next() >= params.loops) continue
+            for ((x, y) in path) sketch.cells[y * sketch.width + x] = BRIDGE
+            val count = if (rng.next() < params.doubles) 2 else 1
+            sketch.needs[link.a] += count
+            sketch.needs[link.b] += count
+        }
     }
 
     /** Tente de tirer un pont depuis une île au hasard vers une case d'eau libre, et y pose une île. */

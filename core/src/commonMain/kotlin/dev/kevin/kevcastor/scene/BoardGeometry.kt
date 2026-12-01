@@ -29,7 +29,7 @@ class BoardGeometry(
     /** Rayon dessiné d'une île. */
     val islandRadius: Float = cell * ISLAND_RATIO
 
-    /** Rayon de la zone tactile d'une île (au moins la moitié d'une case, jamais plus). */
+    /** Rayon de la zone tactile d'une île : plus large que l'île, les îles ne sont jamais collées. */
     val touchRadius: Float = cell * TOUCH_RATIO
 
     fun center(island: Island): Pt = Pt(left + (island.x + HALF) * cell, top + (island.y + HALF) * cell)
@@ -100,7 +100,7 @@ class BoardGeometry(
 
     companion object {
         const val ISLAND_RATIO = 0.4f
-        const val TOUCH_RATIO = 0.5f
+        const val TOUCH_RATIO = 0.7f
         private const val HALF = 0.5f
 
         fun easeOut(t: Float): Float = 1f - (1f - t) * (1f - t)
