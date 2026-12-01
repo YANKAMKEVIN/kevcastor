@@ -1,28 +1,25 @@
 package dev.kevin.kevcastor.domain.generator
 
 import dev.kevin.kevcastor.domain.model.Level
-import dev.kevin.kevcastor.domain.model.MoveResult
-import dev.kevin.kevcastor.domain.model.Status
-import dev.kevin.kevcastor.domain.rules.Rules
-import dev.kevin.kit.random.Mulberry32
+import dev.kevin.kevcastor.domain.solver.Bounds
+import dev.kevin.kevcastor.domain.solver.Solver
 
-/** Mesure de difficulté : part des parties gagnées par un joueur qui touche au hasard un minibus libre. */
+/**
+ * Mesure de difficulté d'un étang, pour régler la courbe de la rivière : taille, liaisons en trop
+ * (les fausses pistes), longueur de la chaîne de déductions, ce qui reste ouvert après la déduction
+ * simple, et paris nécessaires au solveur.
+ */
 object Difficulty {
-    fun randomWinRate(
-        level: Level,
-        playouts: Int,
-        seed: Long,
-    ): Double {
-        val rng = Mulberry32(seed)
-        var wins = 0
-        repeat(playouts) {
-            var state = Rules.initial(level)
-            while (state.status == Status.PLAYING) {
-                val free = Rules.exitable(state)
-                state = (Rules.tap(state, free[rng.nextInt(free.size)]) as MoveResult.Moved).state
-            }
-            if (state.status == Status.WON) wins++
-        }
-        return wins.toDouble() / playouts
+    private const val DECOY = 2
+    private const val PASS = 3
+    private const val OPEN = 2
+    private const val GUESS = 12
+
+    fun score(level: Level): Int {
+        val bounds = Bounds(level)
+        bounds.propagate()
+        val decoys = level.links.size - (level.islands.size - 1)
+        val guesses = Solver.solve(level).guesses
+        return level.islands.size + DECOY * decoys + PASS * bounds.passes + OPEN * bounds.open + GUESS * guesses
     }
 }

@@ -1,237 +1,188 @@
 package dev.kevin.kevcastor.domain.generator
 
-import dev.kevin.kevcastor.domain.model.Bus
-import dev.kevin.kevcastor.domain.model.Cell
-import dev.kevin.kevcastor.domain.model.Dest
-import dev.kevin.kevcastor.domain.model.Dir
-import dev.kevin.kevcastor.domain.model.Docked
-import dev.kevin.kevcastor.domain.model.GameState
+import dev.kevin.kevcastor.domain.model.Island
 import dev.kevin.kevcastor.domain.model.Level
-import dev.kevin.kevcastor.domain.model.MoveResult
-import dev.kevin.kevcastor.domain.model.Status
-import dev.kevin.kevcastor.domain.rules.Rules
+import dev.kevin.kevcastor.domain.solver.Solver
 import dev.kevin.kit.random.Mulberry32
+import kotlin.math.abs
 
 /**
- * Paramètres d'un niveau généré.
- * [window] est le nombre de minibus que la solution de référence garde à quai en même temps :
- * plus il approche [slots], moins le joueur a de marge.
+ * Paramètres d'un niveau généré : taille de l'étang, nombre d'îles visé, part de ponts doubles et
+ * nombre de paris tolérés pour le résoudre (0 : la déduction pure suffit).
  */
 data class GenParams(
     val width: Int,
     val height: Int,
-    val buses: Int,
-    val dests: Int,
-    val slots: Int,
-    val window: Int,
-    val longRatio: Double = 0.0,
-    val stalls: Int = 0,
-    val mystery: Boolean = false,
-    val minLayers: Int = 1,
-    /** Positions comparées pour chaque minibus : plus il y en a, plus la cour est emmêlée. */
-    val jam: Int = 3,
+    val islands: Int,
+    val doubles: Double = 0.3,
+    /** Chance de fermer une boucle entre deux îles déjà alignées (plus de choix, moins d'évidence). */
+    val loops: Double = 0.0,
+    val maxGuesses: Int = 0,
+    val minGuesses: Int = 0,
+    /** Difficulté visée (voir [Difficulty]) : parmi les candidats valables, le plus proche l'emporte. 0 : le premier. */
+    val target: Int = 0,
 )
 
 /**
- * Générateur de niveaux reproductible (même graine, même niveau) et gagnable par construction :
- * la cour est d'abord vidable, puis la file des voyageurs est écrite en jouant une vraie solution.
+ * Générateur : fait pousser un réseau de ponts île après île (sans croisement), en déduit le nombre
+ * de chaque île, puis ne garde le niveau que si le solveur prouve qu'il a une solution unique.
+ * Même graine, même niveau.
  */
 object LevelGenerator {
-    private const val YARD_TRIES = 120
-    private const val PLACE_TRIES = 60
+    private const val ATTEMPTS = 400
+    private const val CANDIDATES = 24
+    private const val GROW_TRIES = 60
+    private const val MIN_GAP = 2
 
     fun generate(
         params: GenParams,
         seed: Long,
     ): Level {
-        require(params.window in 1..params.slots) { "Fenêtre hors du quai" }
-        require(params.dests in 1..Dest.entries.size) { "Nombre de destinations invalide" }
         val rng = Mulberry32(seed)
-        var best: Level? = null
-        var bestLayers = -1
-        repeat(YARD_TRIES) {
-            val yard = placeYard(params, rng) ?: return@repeat
-            val layers = layers(yard)
-            if (layers == 0) return@repeat
-            if (layers > bestLayers) {
-                val level = writeQueue(yard, params, rng)
-                if (level != null) {
-                    best = level
-                    bestLayers = layers
-                }
+        val pick = Pick(params)
+        var attempts = 0
+        while (attempts++ < ATTEMPTS && !pick.done) grow(params, rng)?.let(pick::offer)
+        return checkNotNull(pick.result) { "Aucun niveau à solution unique pour $params (graine $seed)" }
+    }
+
+    /** Tri des candidats : solution unique exigée, puis le nombre de paris, puis la difficulté visée. */
+    private class Pick(
+        private val params: GenParams,
+    ) {
+        private var fallback: Level? = null
+        private var best: Level? = null
+        private var bestGap = Int.MAX_VALUE
+        private var found = 0
+
+        val done: Boolean get() = found >= CANDIDATES || bestGap == 0
+
+        val result: Level? get() = best ?: fallback
+
+        fun offer(level: Level) {
+            if (level.islands.size < params.islands - 1) return
+            val solution = Solver.solve(level)
+            if (!solution.isUnique) return
+            if (solution.guesses !in params.minGuesses..params.maxGuesses) {
+                if (fallback == null) fallback = level
+                return
             }
-            if (bestLayers >= params.minLayers) return best ?: error("inatteignable")
-        }
-        return best ?: error("Aucune cour vidable pour $params (graine $seed)")
-    }
-
-    /** Pose les étals puis les minibus au hasard ; `null` si la cour est trop pleine. */
-    private fun placeYard(
-        params: GenParams,
-        rng: Mulberry32,
-    ): Level? {
-        val taken = HashSet<Cell>()
-        val stalls = HashSet<Cell>()
-        var guard = 0
-        while (stalls.size < params.stalls && guard++ < PLACE_TRIES) {
-            val c = Cell(rng.nextInt(params.width), rng.nextInt(params.height))
-            if (taken.add(c)) stalls += c
-        }
-        val buses = ArrayList<Bus>()
-        while (buses.size < params.buses) {
-            val bus = placeBus(buses.size, params, buses, taken, rng) ?: return null
-            buses += bus
-            taken += bus.cells()
-        }
-        return Level(params.width, params.height, buses, emptyList(), params.slots, stalls, params.mystery)
-    }
-
-    /**
-     * Pose un minibus qui a la voie libre à cet instant : il sortira avant tous ceux déjà posés, donc la cour
-     * reste vidable. Parmi [GenParams.jam] positions possibles, on garde celle qui barre le plus de voies.
-     */
-    private fun placeBus(
-        id: Int,
-        params: GenParams,
-        placed: List<Bus>,
-        taken: Set<Cell>,
-        rng: Mulberry32,
-    ): Bus? {
-        var best: Bus? = null
-        var bestScore = -1
-        var found = 0
-        var tries = 0
-        while (found < params.jam && tries++ < PLACE_TRIES) {
-            val len = if (rng.next() < params.longRatio) 3 else 2
-            val dir = Dir.entries[rng.nextInt(Dir.entries.size)]
-            val maxX = params.width - if (dir.horizontal) len else 1
-            val maxY = params.height - if (dir.horizontal) 1 else len
-            if (maxX < 0 || maxY < 0) continue
-            val bus = Bus(id, rng.nextInt(maxX + 1), rng.nextInt(maxY + 1), len, dir, Dest.PLAGE)
-            val cells = bus.cells()
-            if (cells.any { it in taken } || path(bus, params).any { it in taken }) continue
             found++
-            val score = placed.count { other -> path(other, params).any { it in cells } }
-            if (score > bestScore) {
-                best = bus
-                bestScore = score
+            val gap = if (params.target == 0) 0 else abs(Difficulty.score(level) - params.target)
+            if (gap < bestGap) {
+                best = level
+                bestGap = gap
             }
         }
-        return best
     }
 
-    /** Cases que le minibus traverse pour sortir de la cour. */
-    private fun path(
-        bus: Bus,
-        params: GenParams,
-    ): List<Cell> {
-        val cells = ArrayList<Cell>()
-        var x = bus.front().x + bus.dir.dx
-        var y = bus.front().y + bus.dir.dy
-        while (x in 0 until params.width && y in 0 until params.height) {
-            cells += Cell(x, y)
-            x += bus.dir.dx
-            y += bus.dir.dy
+    private class Sketch(
+        val width: Int,
+        val height: Int,
+    ) {
+        /** -1 : eau libre ; -2 : pont ; sinon numéro d'île. */
+        val cells = IntArray(width * height) { WATER }
+        val xs = ArrayList<Int>()
+        val ys = ArrayList<Int>()
+        val needs = ArrayList<Int>()
+
+        fun at(
+            x: Int,
+            y: Int,
+        ) = cells[y * width + x]
+
+        fun add(
+            x: Int,
+            y: Int,
+        ): Int {
+            cells[y * width + x] = xs.size
+            xs += x
+            ys += y
+            needs += 0
+            return xs.size - 1
         }
-        return cells
+
+        fun islands(): List<Island> = xs.indices.map { Island(it, xs[it], ys[it], needs[it]) }
     }
 
-    /** Nombre de vagues de sorties nécessaires pour vider la cour ; 0 si elle ne se vide pas. */
-    fun layers(level: Level): Int {
-        var state = bare(level)
-        var count = 0
-        while (state.yard != 0L) {
-            val free = Rules.exitable(state)
-            if (free.isEmpty()) return 0
-            var yard = state.yard
-            free.forEach { yard = yard and (1L shl it).inv() }
-            state = state.copy(yard = yard)
-            count++
-        }
-        return count
-    }
-
-    private fun bare(level: Level): GameState {
-        val yard = if (level.buses.isEmpty()) 0L else (1L shl level.buses.size) - 1
-        return GameState(level, yard, List(level.slots) { null }, 0, Status.PLAYING)
-    }
-
-    /**
-     * Attribue les destinations puis écrit la file en jouant : on sort les minibus dans un ordre valide,
-     * jamais plus de [GenParams.window] à quai, et chaque voyageur ajouté monte aussitôt.
-     */
-    private fun writeQueue(
-        yardLevel: Level,
+    private fun grow(
         params: GenParams,
         rng: Mulberry32,
     ): Level? {
-        val dests = shuffled(Dest.entries, rng).take(params.dests)
-        val buses = yardLevel.buses.map { it.copy(dest = dests[if (it.id < dests.size) it.id else rng.nextInt(dests.size)]) }
-        val level = yardLevel.copy(buses = buses)
-        val order = exitOrder(level, rng)
-        val queue = ArrayList<Dest>()
-        val quay = MutableList<Docked?>(params.slots) { null }
-        var next = 0
-        while (next < order.size || quay.any { it != null }) {
-            val docked = quay.count { it != null }
-            val mayDock = next < order.size && docked < params.window
-            if (mayDock && (docked == 0 || rng.next() < DOCK_CHANCE)) {
-                quay[quay.indexOfFirst { it == null }] = Docked(order[next++], 0)
-            } else {
-                val present = quay.filterNotNull()
-                val pick = present[rng.nextInt(present.size)]
-                val dest = buses[pick.busId].dest
-                queue += dest
-                val slot = Rules.boardingSlot(level, quay, dest)
-                val d = quay[slot] ?: return null
-                quay[slot] = if (d.boarded + 1 == buses[d.busId].seats) null else d.copy(boarded = d.boarded + 1)
-            }
+        val sketch = Sketch(params.width, params.height)
+        sketch.add(rng.nextInt(params.width), rng.nextInt(params.height))
+        var tries = 0
+        while (sketch.xs.size < params.islands && tries < GROW_TRIES * params.islands) {
+            tries++
+            extend(sketch, rng, params.doubles)
         }
-        val done = level.copy(queue = queue)
-        return done.takeIf { Rules.validate(it) == null && replays(it, order) }
+        if (sketch.xs.size < 2) return null
+        val draft = Level(params.width, params.height, sketch.islands())
+        if (params.loops > 0) close(sketch, draft, rng, params)
+        return Level(params.width, params.height, sketch.islands())
     }
 
-    /** Ordre de sortie valide, tiré au hasard parmi les minibus libres à chaque pas. */
-    private fun exitOrder(
-        level: Level,
+    /** Ferme des boucles : un pont de plus entre deux îles alignées dont le chemin est encore libre. */
+    private fun close(
+        sketch: Sketch,
+        draft: Level,
         rng: Mulberry32,
-    ): List<Int> {
-        var state = bare(level)
-        val order = ArrayList<Int>()
-        while (state.yard != 0L) {
-            val free = Rules.exitable(state)
-            val id = free[rng.nextInt(free.size)]
-            order += id
-            state = state.copy(yard = state.yard and (1L shl id).inv())
+        params: GenParams,
+    ) {
+        for (link in draft.links) {
+            val a = draft.islands[link.a]
+            val b = draft.islands[link.b]
+            val path = if (link.horizontal) (a.x + 1 until b.x).map { it to a.y } else (a.y + 1 until b.y).map { a.x to it }
+            if (path.isEmpty() || path.any { (x, y) -> sketch.at(x, y) != WATER }) continue
+            if (rng.next() >= params.loops) continue
+            for ((x, y) in path) sketch.cells[y * sketch.width + x] = BRIDGE
+            val count = if (rng.next() < params.doubles) 2 else 1
+            sketch.needs[link.a] += count
+            sketch.needs[link.b] += count
         }
-        return order
     }
 
-    /** Vrai si la suite [order] gagne le niveau avec les vraies règles. */
-    fun replays(
-        level: Level,
-        order: List<Int>,
-    ): Boolean {
-        var state = Rules.initial(level)
-        for (id in order) {
-            state = (Rules.tap(state, id) as? MoveResult.Moved)?.state ?: return false
-        }
-        return state.status == Status.WON
-    }
-
-    private fun <T> shuffled(
-        items: List<T>,
+    /** Tente de tirer un pont depuis une île au hasard vers une case d'eau libre, et y pose une île. */
+    private fun extend(
+        sketch: Sketch,
         rng: Mulberry32,
-    ): List<T> {
-        val list = items.toMutableList()
-        for (i in list.lastIndex downTo 1) {
-            val j = rng.nextInt(i + 1)
-            val t = list[i]
-            list[i] = list[j]
-            list[j] = t
+        doubles: Double,
+    ) {
+        val from = rng.nextInt(sketch.xs.size)
+        val (dx, dy) = DIRS[rng.nextInt(DIRS.size)]
+        var reach = 0
+        var x = sketch.xs[from] + dx
+        var y = sketch.ys[from] + dy
+        while (x in 0 until sketch.width && y in 0 until sketch.height && sketch.at(x, y) == WATER) {
+            reach++
+            x += dx
+            y += dy
         }
-        return list
+        if (reach < MIN_GAP) return
+        val length = MIN_GAP + rng.nextInt(reach - MIN_GAP + 1)
+        val tx = sketch.xs[from] + dx * length
+        val ty = sketch.ys[from] + dy * length
+        if (touchesIsland(sketch, tx, ty, from)) return
+        for (step in 1 until length) sketch.cells[(sketch.ys[from] + dy * step) * sketch.width + sketch.xs[from] + dx * step] = BRIDGE
+        val to = sketch.add(tx, ty)
+        val count = if (rng.next() < doubles) 2 else 1
+        sketch.needs[from] += count
+        sketch.needs[to] += count
     }
 
-    private const val DOCK_CHANCE = 0.45
+    /** Une île collée à une autre ne laisserait pas la place d'un pont : on l'évite. */
+    private fun touchesIsland(
+        sketch: Sketch,
+        x: Int,
+        y: Int,
+        except: Int,
+    ): Boolean =
+        DIRS.any { (dx, dy) ->
+            val nx = x + dx
+            val ny = y + dy
+            nx in 0 until sketch.width && ny in 0 until sketch.height && sketch.at(nx, ny).let { it >= 0 && it != except }
+        }
+
+    private const val WATER = -1
+    private const val BRIDGE = -2
+    private val DIRS = listOf(1 to 0, -1 to 0, 0 to 1, 0 to -1)
 }

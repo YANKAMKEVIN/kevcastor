@@ -1,9 +1,7 @@
 package dev.kevin.kevcastor
 
-import dev.kevin.kevcastor.domain.model.Bus
-import dev.kevin.kevcastor.domain.model.Dest
-import dev.kevin.kevcastor.domain.model.Dir
 import dev.kevin.kevcastor.domain.model.GameState
+import dev.kevin.kevcastor.domain.model.Island
 import dev.kevin.kevcastor.domain.model.Level
 import dev.kevin.kevcastor.domain.model.MoveResult
 import dev.kevin.kevcastor.domain.model.Progress
@@ -30,35 +28,35 @@ class FakeProgressRepository(
     }
 }
 
-fun bus(
-    id: Int,
-    x: Int,
-    y: Int,
-    dir: Dir,
-    dest: Dest,
-    len: Int = 2,
-) = Bus(id, x, y, len, dir, dest)
+/** Un étang décrit par des triplets (x, y, ponts voulus), numérotés dans l'ordre. */
+fun pond(
+    width: Int,
+    height: Int,
+    vararg islands: Triple<Int, Int, Int>,
+): Level = Level(width, height, islands.mapIndexed { id, (x, y, need) -> Island(id, x, y, need) })
 
-fun travelers(vararg groups: Pair<Dest, Int>): List<Dest> = groups.flatMap { (d, n) -> List(n) { d } }
+/** Deux îles qui veulent un pont : la liaison 0. */
+val PAIR = pond(5, 5, Triple(1, 2, 1), Triple(3, 2, 1))
 
-/** Deux minibus : le 0 (Plage) est barré par le 1 (Marché). */
-val BLOCKED_PAIR =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 2, Dir.E, Dest.PLAGE), bus(1, 3, 1, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+/**
+ * Une croix : la liaison 0 (horizontale, îles 0-1) croise la liaison 1 (verticale, îles 2-3).
+ *   . 2 .
+ *   0 . 1
+ *   . 3 .
+ */
+val CROSS = pond(3, 3, Triple(0, 1, 1), Triple(2, 1, 1), Triple(1, 0, 1), Triple(1, 2, 1))
 
-/** Trois minibus libres, deux places à quai : il faut suivre la file. */
-val THREE_FREE =
-    Level(
-        4,
-        4,
-        listOf(bus(0, 0, 0, Dir.W, Dest.PLAGE), bus(1, 1, 2, Dir.E, Dest.VILLAGE), bus(2, 3, 0, Dir.N, Dest.MARCHE)),
-        travelers(Dest.MARCHE to 4, Dest.VILLAGE to 4, Dest.PLAGE to 4),
-        slots = 2,
-    )
+/**
+ * Un carré de quatre îles qui veulent 3 ponts : deux solutions (ponts 2,1,2,1 ou 1,2,1,2).
+ *   0 . 1
+ *   . . .
+ *   2 . 3
+ */
+val SQUARE = pond(3, 3, Triple(0, 0, 3), Triple(2, 0, 3), Triple(0, 2, 3), Triple(2, 2, 3))
 
-fun GameState.play(vararg ids: Int): GameState = ids.fold(this) { s, id -> (Rules.tap(s, id) as MoveResult.Moved).state }
+/**
+ * Une ligne de trois îles : 0 (1 pont) - 1 (3 ponts) - 2 (2 ponts). Solution : 1 puis 2.
+ */
+val LINE = pond(7, 1, Triple(0, 0, 1), Triple(3, 0, 3), Triple(6, 0, 2))
+
+fun GameState.play(vararg links: Int): GameState = links.fold(this) { s, id -> (Rules.cycle(s, id) as MoveResult.Moved).state }

@@ -1,69 +1,47 @@
 package dev.kevin.kevcastor.outils
 
 import dev.kevin.kevcastor.domain.campaign.Campaign
+import dev.kevin.kevcastor.domain.campaign.Daily
 import dev.kevin.kevcastor.domain.generator.Difficulty
-import dev.kevin.kevcastor.domain.generator.GenParams
-import dev.kevin.kevcastor.domain.generator.LevelGenerator
-import dev.kevin.kevcastor.domain.rules.Rules
+import dev.kevin.kevcastor.domain.model.Level
 import dev.kevin.kevcastor.domain.solver.Solver
-import dev.kevin.kevcastor.domain.solver.Verdict
 import kotlin.test.Test
 
 /**
- * Outil de conception : choisit la graine de chaque niveau généré de la route pour suivre la courbe
- * de difficulté (taux de réussite d'un joueur qui joue au hasard). À lancer avec `KEV_GRAINES=1`,
- * puis recopier la table dans `Campaign.SEEDS`.
+ * Outil de réglage, pas un test : avec `KEV_GRAINES=1`, il génère la rivière et quelques étangs du
+ * jour, et imprime pour chacun taille, îles, liaisons, boucles, paris, difficulté et durée. Sert à
+ * régler `Campaign.params`, `Campaign.seed` et vérifier
+ * l'empreinte `CampaignTest.FINGERPRINT` après tout changement de génération.
+ *
+ * KEV_GRAINES=1 CI=1 ./gradlew --no-daemon :core:jvmTest --tests '*ChoisirGraines*'
+ * puis lire core/build/test-results/jvmTest/TEST-dev.kevin.kevcastor.outils.ChoisirGraines.xml
  */
 class ChoisirGraines {
     @Test
-    fun `choisit les graines de la route`() {
+    fun explorer() {
         if (System.getenv("KEV_GRAINES") == null) return
-        val seeds = LongArray(Campaign.LEVELS)
-        for (number in FIRST_GENERATED..Campaign.LEVELS) {
-            val target = target(number)
-            val params = Campaign.params(number)
-            val span = number * SEED_SPAN until number * SEED_SPAN + SEED_SPAN
-            val chosen = span.firstOrNull { seed -> rate(params, seed)?.let { it >= target * LOW && it <= target * HIGH } == true } ?: -1L
-            val rate = if (chosen >= 0) rate(params, chosen) ?: 0.0 else 0.0
-            check(chosen >= 0) { "Aucune graine pour le niveau $number (cible $target)" }
-            seeds[number - 1] = chosen
-            println("niveau $number : graine $chosen, réussite au hasard ${"%.3f".format(rate)} (cible ${"%.3f".format(target)})")
-        }
-        println(seeds.toList().chunked(PER_LINE).joinToString(",\n") { it.joinToString(", ") })
+        for (number in 1..Campaign.LEVELS + 2) describe("niveau $number", Campaign.seed(number)) { Campaign.level(number) }
+        for (day in 20_000L..20_013L) describe("jour $day", day) { Daily.level(day) }
     }
 
-    /** Taux de réussite au hasard du niveau de graine [seed], ou `null` s'il ne convient pas (trop peu emmêlé, ingagnable). */
-    private fun rate(
-        params: GenParams,
+    private fun describe(
+        name: String,
         seed: Long,
-    ): Double? {
-        val level = runCatching { LevelGenerator.generate(params, seed) }.getOrNull()
-        val fits = level != null && LevelGenerator.layers(level) >= params.minLayers
-        return level
-            ?.takeIf { fits && Solver.solve(Rules.initial(it)).verdict == Verdict.WINNABLE }
-            ?.let { Difficulty.randomWinRate(it, PLAYOUTS, RATE_SEED) }
+        make: () -> Level,
+    ) {
+        val start = System.nanoTime()
+        val level = make()
+        val ms = (System.nanoTime() - start) / NANOS
+        val solution = Solver.solve(level)
+        val used = solution.first?.count { it > 0 } ?: 0
+        println(
+            "$name graine $seed ${level.width}x${level.height} îles ${level.islands.size} liaisons ${level.links.size} " +
+                "boucles ${used - level.islands.size + 1} paris ${solution.guesses} unique ${solution.isUnique} " +
+                "difficulté ${Difficulty.score(level)} max ${level.islands.maxOf { it.need }} ${ms}ms",
+        )
     }
 
     private companion object {
-        const val FIRST_GENERATED = 5
-        const val SEED_SPAN = 1000L
-        const val PLAYOUTS = 400
-        const val RATE_SEED = 7L
-        const val LOW = 0.7
-        const val HIGH = 1.3
-        const val PER_LINE = 10
-
-        /** Taux de réussite au hasard visé : il baisse de gare en gare, chute sur les niveaux corsés, remonte juste après. */
-        val STAGE_RATES = listOf(0.95 to 0.6, 0.6 to 0.35, 0.4 to 0.2, 0.25 to 0.1, 0.15 to 0.05, 0.08 to 0.02)
-
-        fun target(number: Int): Double {
-            val (high, low) = STAGE_RATES[Campaign.stage(number)]
-            val step = (number - 1) % Campaign.STAGE
-            return when {
-                Campaign.isHard(number) -> low * 0.6
-                step == Campaign.STAGE / 2 -> high
-                else -> high + (low - high) * step / (Campaign.STAGE - 1)
-            }
-        }
+        const val NANOS = 1_000_000
     }
 }

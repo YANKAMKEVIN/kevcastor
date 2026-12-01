@@ -1,44 +1,12 @@
 package dev.kevin.kevcastor.domain.session
 
-import dev.kevin.kevcastor.domain.model.Blocker
-import dev.kevin.kevcastor.domain.model.Dest
 import dev.kevin.kevcastor.domain.model.GameState
 import dev.kevin.kevcastor.domain.model.Level
 import dev.kevin.kevcastor.domain.model.MoveResult
 import dev.kevin.kevcastor.domain.model.Status
 import dev.kevin.kevcastor.domain.rules.Rules
-import dev.kevin.kevcastor.domain.solver.Solver
-import dev.kevin.kevcastor.domain.solver.Verdict
 
-/** Pourquoi l'indice propose ce minibus. */
-enum class HintReason {
-    /** Le voyageur en tête de file l'attend. */
-    BOARD_NOW,
-
-    /** Il barre la route du minibus que la file attend. */
-    FREES,
-
-    /** Il prépare la suite sans encombrer le quai. */
-    PREPARE,
-}
-
-/** Un indice qui s'explique. */
-sealed interface Hint {
-    data class Play(
-        val busId: Int,
-        val reason: HintReason,
-        /** Destination attendue par la tête de file. */
-        val wanted: Dest,
-    ) : Hint
-
-    /** La partie n'est plus gagnable : il faut revenir en arrière. */
-    data object Undo : Hint
-
-    /** Recherche trop longue : pas d'indice sûr. */
-    data object None : Hint
-}
-
-/** Partie en cours, telle qu'on la sauvegarde : les coups joués et l'aide utilisée. */
+/** Partie en cours, telle qu'on la sauvegarde : les liaisons touchées dans l'ordre et l'aide utilisée. */
 data class SavedRun(
     val moves: List<Int> = emptyList(),
     val undos: Int = 0,
@@ -46,8 +14,8 @@ data class SavedRun(
 )
 
 /**
- * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité, même après
- * un échec), indices et décompte de l'aide utilisée pour les étoiles.
+ * Une partie sur un niveau : état courant, historique pour annuler (gratuit et illimité), et
+ * décompte de l'aide utilisée pour les étoiles.
  */
 class GameSession(
     val level: Level,
@@ -70,28 +38,39 @@ class GameSession(
     val canUndo: Boolean get() = history.isNotEmpty() && state.status != Status.WON
 
     init {
-        // Une sauvegarde abîmée s'arrête au premier coup impossible : la partie reste jouable.
+        // Une sauvegarde abîmée s'arrête au premier geste impossible : la partie reste jouable.
         for (id in saved.moves) {
-            if (tap(id) !is MoveResult.Moved) break
+            if (cycle(id) !is MoveResult.Moved) break
         }
     }
 
-    fun tap(busId: Int): MoveResult {
-        val result = Rules.tap(state, busId)
+    /** Geste sur la liaison [linkId] : un pont de plus, ou retour à zéro. */
+    fun cycle(linkId: Int): MoveResult {
+        if (played.size >= MAX_MOVES) compact()
+        val result = Rules.cycle(state, linkId)
         if (result is MoveResult.Moved) {
             history += state
-            played += busId
+            played += linkId
             state = result.state
         }
         return result
     }
 
-    fun undo(): Boolean {
-        if (!canUndo) return false
+    /** Geste entre deux îles (glisser de l'une à l'autre). */
+    fun cycleBetween(
+        first: Int,
+        second: Int,
+    ): MoveResult {
+        val link = level.linkBetween(first, second) ?: return Rules.cycleBetween(state, first, second)
+        return cycle(link.id)
+    }
+
+    /** Annule le dernier geste. Renvoie la liaison qui a changé, ou `null` s'il n'y a rien à annuler. */
+    fun undo(): Int? {
+        if (!canUndo) return null
         state = history.removeAt(history.lastIndex)
-        played.removeAt(played.lastIndex)
         undos++
-        return true
+        return played.removeAt(played.lastIndex)
     }
 
     fun restart() {
@@ -104,62 +83,45 @@ class GameSession(
 
     fun snapshot(): SavedRun = SavedRun(moves, undos, hints)
 
-    /** Vrai si la position actuelle ne peut plus être gagnée (`null` si la recherche n'a pas conclu). */
-    fun isDeadEnd(budget: Int = Solver.DEFAULT_BUDGET): Boolean? =
-        when (Solver.solve(state, budget).verdict) {
-            Verdict.DEAD -> true
-            Verdict.WINNABLE -> false
-            Verdict.UNKNOWN -> null
-        }
-
-    /** Compte un indice demandé (il coûte une étoile). */
+    /** Compte un indice demandé (les étoiles en dépendent). */
     fun useHint() {
         hints++
     }
 
-    /** Demande un indice sur la position actuelle. */
-    fun hint(budget: Int = Solver.DEFAULT_BUDGET): Hint {
-        if (state.status != Status.PLAYING) return Hint.None
-        useHint()
-        return hintFor(state, budget)
-    }
-
-    /** Étoiles d'une victoire : 3 sans aucune aide, 2 sans indice, 1 sinon. */
+    /** Étoiles d'une victoire : 3 sans indice, 2 avec un ou deux, 1 au-delà. */
     fun stars(): Int =
         when {
-            hints == 0 && undos == 0 -> 3
-            hints == 0 -> 2
+            hints == 0 -> 3
+            hints <= 2 -> 2
             else -> 1
         }
 
-    companion object {
-        /** Indice pour la position [state] : calcul pur, utilisable hors du fil principal. */
-        fun hintFor(
-            state: GameState,
-            budget: Int = Solver.DEFAULT_BUDGET,
-        ): Hint {
-            val solution = Solver.solve(state, budget)
-            return when (solution.verdict) {
-                Verdict.DEAD -> Hint.Undo
-                Verdict.UNKNOWN -> Hint.None
-                Verdict.WINNABLE -> solution.moves.firstOrNull()?.let { explain(state, it) } ?: Hint.None
+    /** Vrai si rien n'a été défait : ni annulation, ni pont retiré. */
+    fun isClean(): Boolean = undos == 0 && played.size == state.totalBridges
+
+    /**
+     * Une très longue partie est réécrite au plus court : seuls les gestes utiles à la position
+     * actuelle sont gardés, pour que la sauvegarde reste petite. L'annulation repart de là.
+     */
+    private fun compact() {
+        val bridges = state.bridges
+        history.clear()
+        played.clear()
+        var rebuilt = Rules.initial(level)
+        for ((linkId, count) in bridges.withIndex()) {
+            repeat(count) {
+                history += rebuilt
+                played += linkId
+                rebuilt = (Rules.cycle(rebuilt, linkId) as MoveResult.Moved).state
             }
         }
+        state = rebuilt
+        // L'historique réécrit ne dit plus que des ponts ont été défaits : on le retient autrement.
+        undos = maxOf(undos, 1)
+    }
 
-        private fun explain(
-            state: GameState,
-            busId: Int,
-        ): Hint {
-            val level = state.level
-            val wanted = level.queue[state.served]
-            val frees = level.buses.any { state.inYard(it.id) && it.dest == wanted && Rules.blocker(state, it.id) == Blocker.ByBus(busId) }
-            val reason =
-                when {
-                    level.buses[busId].dest == wanted -> HintReason.BOARD_NOW
-                    frees -> HintReason.FREES
-                    else -> HintReason.PREPARE
-                }
-            return Hint.Play(busId, reason, wanted)
-        }
+    companion object {
+        /** Au-delà, l'historique est compacté. */
+        const val MAX_MOVES = 400
     }
 }

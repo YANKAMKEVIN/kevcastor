@@ -25,9 +25,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
+import dev.kevin.kevcastor.ui.theme.CastorColors
+import dev.kevin.kevcastor.ui.theme.CastorTheme
 import dev.kevin.kevcastor.ui.theme.Dimens
-import dev.kevin.kevcastor.ui.theme.GareColors
-import dev.kevin.kevcastor.ui.theme.GareTheme
 import dev.kevin.kevcastor.ui.theme.Spacing
 
 /** Les trois rangs de bouton : l'action (turquoise, une seule par écran), le secondaire, le discret. */
@@ -52,14 +52,14 @@ fun AppButton(
     val scale by animateFloatAsState(if (pressed) PRESSED_SCALE else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
     val lip =
         when (style) {
-            ButtonStyle.PRIMARY -> GareColors.ActionDeep
-            ButtonStyle.SECONDARY -> GareColors.SandLine
+            ButtonStyle.PRIMARY -> CastorColors.ActionDeep
+            ButtonStyle.SECONDARY -> CastorColors.SandLine
             ButtonStyle.GHOST -> Color.Transparent
         }
     val face =
         when (style) {
-            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(GareColors.ActionLight, GareColors.Action))
-            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(GareColors.Paper, GareColors.Paper))
+            ButtonStyle.PRIMARY -> Brush.verticalGradient(listOf(CastorColors.ActionLight, CastorColors.Action))
+            ButtonStyle.SECONDARY -> Brush.verticalGradient(listOf(CastorColors.Paper, CastorColors.Paper))
             ButtonStyle.GHOST -> Brush.verticalGradient(listOf(Color.Transparent, Color.Transparent))
         }
     val height = if (small) Dimens.buttonHeightSmall else Dimens.buttonHeight
@@ -78,17 +78,17 @@ fun AppButton(
                 }.padding(bottom = if (style == ButtonStyle.GHOST) Spacing.xxs else Dimens.buttonLip)
                 .clip(CircleShape)
                 .background(face)
-                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, GareColors.SandLine, CircleShape) else Modifier)
+                .then(if (style == ButtonStyle.SECONDARY) Modifier.border(Dimens.border, CastorColors.SandLine, CircleShape) else Modifier)
                 .defaultMinSize(minHeight = height - Dimens.buttonLip)
                 .padding(horizontal = Spacing.xl, vertical = Spacing.s),
         contentAlignment = Alignment.Center,
     ) {
         if (style == ButtonStyle.PRIMARY) {
-            OutlinedText(text, GareTheme.type.button, GareColors.ActionDeep, maxLines = 1)
+            OutlinedText(text, CastorTheme.type.button, CastorColors.ActionDeep, maxLines = 1)
         } else {
             Text(
                 text,
-                style = GareTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) GareColors.InkSoft else GareColors.Ink),
+                style = CastorTheme.type.button.copy(color = if (style == ButtonStyle.GHOST) CastorColors.InkSoft else CastorColors.Ink),
                 textAlign = TextAlign.Center,
                 maxLines = 1,
             )
