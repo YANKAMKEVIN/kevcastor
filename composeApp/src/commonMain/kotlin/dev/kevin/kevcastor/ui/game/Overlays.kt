@@ -2,10 +2,8 @@ package dev.kevin.kevcastor.ui.game
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -20,16 +18,8 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import dev.kevin.kevcastor.domain.model.LossReason
 import dev.kevin.kevcastor.game.GameEvent
-import dev.kevin.kevcastor.game.Overlay
 import dev.kevin.kevcastor.resources.Res
-import dev.kevin.kevcastor.resources.lost_quay_text
-import dev.kevin.kevcastor.resources.lost_quay_title
-import dev.kevin.kevcastor.resources.lost_restart
-import dev.kevin.kevcastor.resources.lost_stuck_text
-import dev.kevin.kevcastor.resources.lost_stuck_title
-import dev.kevin.kevcastor.resources.lost_undo
 import dev.kevin.kevcastor.resources.pause_home
 import dev.kevin.kevcastor.resources.pause_restart
 import dev.kevin.kevcastor.resources.pause_resume
@@ -41,8 +31,8 @@ import dev.kevin.kevcastor.ui.components.Mascot
 import dev.kevin.kevcastor.ui.components.Mood
 import dev.kevin.kevcastor.ui.components.Panel
 import dev.kevin.kevcastor.ui.theme.Dimens
-import dev.kevin.kevcastor.ui.theme.GareColors
-import dev.kevin.kevcastor.ui.theme.GareTheme
+import dev.kevin.kevcastor.ui.theme.CastorColors
+import dev.kevin.kevcastor.ui.theme.CastorTheme
 import dev.kevin.kevcastor.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
@@ -56,7 +46,7 @@ fun Scrim(
     Box(
         modifier
             .fillMaxSize()
-            .background(GareColors.Scrim)
+            .background(CastorColors.Scrim)
             .pointerInput(onDismiss) { detectTapGestures { onDismiss?.invoke() } },
         content = content,
     )
@@ -73,15 +63,16 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
                 .widthIn(max = Dimens.menuMaxWidth)
                 .fillMaxWidth(),
         ) {
+            Mascot(Mood.THINK, Modifier.size(Dimens.mascotSmall).align(Alignment.CenterHorizontally))
             Text(
                 stringResource(Res.string.pause_title),
-                style = GareTheme.type.title,
+                style = CastorTheme.type.title,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().semantics { heading() },
             )
             Text(
                 stringResource(Res.string.pause_saved),
-                style = GareTheme.type.body,
+                style = CastorTheme.type.body,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
             )
@@ -103,61 +94,6 @@ fun PauseSheet(onEvent: (GameEvent) -> Unit) {
                 Modifier.fillMaxWidth().testTag("accueil"),
                 small = true,
             )
-        }
-    }
-}
-
-/**
- * Échec : court, expliqué, sans punition. Un toucher annule le dernier coup et remet en jeu ;
- * rien n'est perdu, il n'y a ni vies ni attente.
- */
-@Composable
-fun LostOverlay(
-    overlay: Overlay.Lost,
-    canUndo: Boolean,
-    onEvent: (GameEvent) -> Unit,
-) {
-    val stuck = overlay.reason == LossReason.STUCK
-    Scrim(Modifier.testTag("echec")) {
-        Column(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .padding(Spacing.l)
-                .padding(bottom = Spacing.xxl)
-                .widthIn(max = Dimens.contentMaxWidth),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Mascot(Mood.SAD, Modifier.size(Dimens.mascotSmall))
-            Panel(Modifier.fillMaxWidth()) {
-                Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_title else Res.string.lost_quay_title),
-                    style = GareTheme.type.title,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().semantics { heading() },
-                )
-                Text(
-                    stringResource(if (stuck) Res.string.lost_stuck_text else Res.string.lost_quay_text),
-                    style = GareTheme.type.body,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(bottom = Spacing.s),
-                )
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    if (canUndo) {
-                        AppButton(
-                            stringResource(Res.string.lost_undo),
-                            { onEvent(GameEvent.UndoClicked) },
-                            Modifier.fillMaxWidth().testTag("annuler-dernier"),
-                            ButtonStyle.PRIMARY,
-                        )
-                    }
-                    AppButton(
-                        stringResource(Res.string.lost_restart),
-                        { onEvent(GameEvent.RestartClicked) },
-                        Modifier.fillMaxWidth().testTag("rejouer"),
-                        if (canUndo) ButtonStyle.SECONDARY else ButtonStyle.PRIMARY,
-                    )
-                }
-            }
         }
     }
 }

@@ -44,7 +44,7 @@ class HintsTest {
 
     @Test
     fun `un pont hors de la solution est montre`() {
-        // Niveau 4 : le pont vertical du milieu (liaison 3) coupe la route de la seule solution.
+        // Niveau 4 : le pont vertical du milieu (liaison 3) barre le chemin de la seule solution.
         val state = Rules.initial(Campaign.level(4)).play(3)
         assertEquals(Hint.Remove(3, null), Hints.hintFor(state))
     }

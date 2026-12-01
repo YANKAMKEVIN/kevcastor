@@ -19,6 +19,10 @@ class BoardGeometryTest {
         assertEquals(Pt(350f, 150f), geo.center(LINE.islands[1]))
         assertEquals(40f, geo.islandRadius)
         assertEquals(70f, geo.touchRadius)
+        assertEquals(0f, geo.left)
+        assertEquals(100f, geo.top)
+        assertEquals(700f, geo.pondWidth)
+        assertEquals(100f, geo.pondHeight)
     }
 
     @Test

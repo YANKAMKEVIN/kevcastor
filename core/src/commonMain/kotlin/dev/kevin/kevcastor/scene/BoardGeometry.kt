@@ -23,8 +23,13 @@ class BoardGeometry(
 ) {
     /** Côté d'une case. L'étang est centré dans le cadre. */
     val cell: Float = min(width / level.width, height / level.height)
-    private val left = (width - cell * level.width) / 2
-    private val top = (height - cell * level.height) / 2
+    /** Coin haut gauche de l'étang dans le cadre. */
+    val left = (width - cell * level.width) / 2
+    val top = (height - cell * level.height) / 2
+
+    /** Taille de l'étang dans le cadre. */
+    val pondWidth: Float get() = cell * level.width
+    val pondHeight: Float get() = cell * level.height
 
     /** Rayon dessiné d'une île. */
     val islandRadius: Float = cell * ISLAND_RATIO
