@@ -59,7 +59,13 @@ class TranslationsTest {
 
     private val placeholder = Regex("%(\\d+\\$)?[-#+ 0,(]*\\d*(\\.\\d+)?[sdfx%]")
 
-    private fun params(text: String) = placeholder.findAll(text).map { it.value }.filter { it != "%%" }.sorted().toList()
+    private fun params(text: String): List<String> =
+        placeholder
+            .findAll(text)
+            .map { it.value }
+            .filter { it != "%%" }
+            .sorted()
+            .toList()
 
     /** Formes du pluriel exigées (règles CLDR) ; « other » partout. */
     private fun requiredQuantities(language: AppLanguage): Set<String> =

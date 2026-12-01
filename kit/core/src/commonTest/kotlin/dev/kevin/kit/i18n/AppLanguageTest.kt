@@ -10,7 +10,8 @@ class AppLanguageTest {
     @Test
     fun `onze langues, francais compris, codes uniques`() {
         assertEquals(11, AppLanguage.entries.size)
-        assertEquals(AppLanguage.entries.size, AppLanguage.entries.map { it.code }.toSet().size)
+        val codes = AppLanguage.entries.map { it.code }
+        assertEquals(codes.size, codes.toSet().size)
         assertEquals(AppLanguage.FRENCH, AppLanguage.DEFAULT)
     }
 

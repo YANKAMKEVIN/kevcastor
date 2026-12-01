@@ -34,8 +34,8 @@ import dev.kevin.kevcastor.resources.how_2
 import dev.kevin.kevcastor.resources.how_3
 import dev.kevin.kevcastor.resources.how_4
 import dev.kevin.kevcastor.resources.how_title
-import dev.kevin.kevcastor.resources.settings_fair
 import dev.kevin.kevcastor.resources.language_device
+import dev.kevin.kevcastor.resources.settings_fair
 import dev.kevin.kevcastor.resources.settings_haptics
 import dev.kevin.kevcastor.resources.settings_language
 import dev.kevin.kevcastor.resources.settings_music
