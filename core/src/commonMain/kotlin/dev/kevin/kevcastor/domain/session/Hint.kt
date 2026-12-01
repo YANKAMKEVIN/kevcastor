@@ -5,16 +5,16 @@ import dev.kevin.kevcastor.domain.model.Level
 import dev.kevin.kevcastor.domain.rules.Rules
 import dev.kevin.kevcastor.domain.solver.Solver
 
-/** Le raisonnement derrière un indice. */
+/** Le raisonnement derrière un indice, du plus simple au plus long. */
 enum class HintReason {
+    /** L'île n'a plus qu'une seule voisine possible. */
+    ONLY_WAY,
+
     /** L'île a besoin de tous les ponts que ses voisines peuvent encore accepter. */
     ALL_NEEDED,
 
     /** Même en chargeant ses autres voisines au maximum, l'île doit envoyer un pont par ici. */
     AT_LEAST_ONE,
-
-    /** L'île n'a plus qu'une seule voisine possible. */
-    ONLY_WAY,
 
     /** Déduction plus longue : le pont fait partie de la seule solution. */
     CHAIN,
