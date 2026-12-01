@@ -1,79 +1,65 @@
 package dev.kevin.kevcastor.domain.model
 
-/** Un minibus à quai et le nombre de voyageurs déjà montés. */
-data class Docked(
-    val busId: Int,
-    val boarded: Int,
-)
-
-enum class Status { PLAYING, WON, LOST }
-
-/** Pourquoi la partie est perdue. */
-enum class LossReason { QUAY_FULL, STUCK }
+enum class Status { PLAYING, WON }
 
 /**
- * État d'une partie : les minibus encore dans la cour ([yard], un bit par minibus), le quai
- * (une entrée par place, `null` si libre) et le nombre de voyageurs déjà partis ([served]).
+ * État d'une partie : le nombre de ponts posés sur chaque liaison ([bridges], 0 à 2, dans l'ordre
+ * des liaisons du niveau).
  */
 data class GameState(
     val level: Level,
-    val yard: Long,
-    val quay: List<Docked?>,
-    val served: Int,
+    val bridges: List<Int>,
     val status: Status,
-    val loss: LossReason? = null,
 ) {
-    fun inYard(busId: Int): Boolean = yard and (1L shl busId) != 0L
+    /** Ponts déjà accrochés à l'île [islandId]. */
+    fun count(islandId: Int): Int = level.linksOf[islandId].sumOf { bridges[it] }
 
-    val remaining: Int get() = level.queue.size - served
+    /** Ponts qu'il manque à l'île (négatif si elle en a trop). */
+    fun missing(islandId: Int): Int = level.islands[islandId].need - count(islandId)
 
-    val freeSlots: Int get() = quay.count { it == null }
+    val totalBridges: Int get() = bridges.sum()
 }
 
-/** Ce qui bloque un minibus. */
+/** Pourquoi un pont ne peut pas être posé. */
 sealed interface Blocker {
-    data class ByBus(
-        val busId: Int,
+    /** Un pont déjà posé barre le passage. */
+    data class Crossing(
+        val linkId: Int,
     ) : Blocker
 
-    data class ByStall(
-        val cell: Cell,
-    ) : Blocker
+    /** Les deux îles ne sont pas voisines en ligne droite. */
+    data object NoLink : Blocker
 }
 
-/** Ce qui s'est passé pendant un coup, dans l'ordre (l'écran l'anime tel quel). */
-sealed interface MoveEvent {
-    data class Exited(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-
-    data class Boarded(
-        val traveler: Int,
-        val busId: Int,
-        val seat: Int,
-    ) : MoveEvent
-
-    data class Departed(
-        val busId: Int,
-        val slot: Int,
-    ) : MoveEvent
-}
-
-/** Résultat d'un toucher sur un minibus. */
+/** Résultat d'un geste sur une liaison. */
 sealed interface MoveResult {
-    /** Le minibus est sorti : nouvel état et événements. */
+    /** Le nombre de ponts a changé : de [before] à [after] sur [linkId]. */
     data class Moved(
         val state: GameState,
-        val events: List<MoveEvent>,
+        val linkId: Int,
+        val before: Int,
+        val after: Int,
+        /** Îles dont le compte est devenu exact grâce à ce geste. */
+        val completed: List<Int>,
     ) : MoveResult
 
-    /** Le minibus ne peut pas sortir : on dit pourquoi. */
     data class Blocked(
-        val busId: Int,
         val by: Blocker,
     ) : MoveResult
 
-    /** Toucher sans objet (partie finie, minibus déjà sorti). */
+    /** Geste sans objet (partie finie). */
     data object Ignored : MoveResult
+}
+
+/** Une règle enfreinte sur le plateau, montrée au joueur. */
+sealed interface Fault {
+    /** L'île a plus de ponts qu'elle n'en réclame. */
+    data class TooMany(
+        val islandId: Int,
+    ) : Fault
+
+    /** Toutes les îles du groupe sont complètes mais coupées du reste de l'étang. */
+    data class Isolated(
+        val islands: List<Int>,
+    ) : Fault
 }

@@ -1,75 +1,112 @@
 package dev.kevin.kevcastor.domain.model
 
-/** Sens de marche d'un minibus dans la cour (y vers le bas). */
-enum class Dir(
-    val dx: Int,
-    val dy: Int,
-) {
-    N(0, -1),
-    E(1, 0),
-    S(0, 1),
-    W(-1, 0),
-    ;
-
-    val horizontal: Boolean get() = dx != 0
-}
-
-/** Destinations : chacune a sa couleur ET son pictogramme (jamais la couleur seule). */
-enum class Dest { PLAGE, MARCHE, MONTAGNE, VILLAGE, PORT, VILLE, STADE }
-
-data class Cell(
-    val x: Int,
-    val y: Int,
-)
-
-/**
- * Un minibus garé dans la cour : il occupe [len] cases à partir de ([x], [y]) (coin haut-gauche),
- * et roule tout droit dans le sens [dir] jusqu'à sortir de la cour.
- */
-data class Bus(
+/** Une île de l'étang : sa case et le nombre de ponts qu'elle réclame ([need], de 1 à 8). */
+data class Island(
     val id: Int,
     val x: Int,
     val y: Int,
-    val len: Int,
-    val dir: Dir,
-    val dest: Dest,
-) {
-    /** Deux places par case : 4 pour un minibus, 6 pour un car. */
-    val seats: Int get() = len * SEATS_PER_CELL
-
-    fun cells(): List<Cell> = List(len) { i -> if (dir.horizontal) Cell(x + i, y) else Cell(x, y + i) }
-
-    /** Case de l'avant (côté du sens de marche). */
-    fun front(): Cell =
-        when (dir) {
-            Dir.E -> Cell(x + len - 1, y)
-            Dir.S -> Cell(x, y + len - 1)
-            Dir.N, Dir.W -> Cell(x, y)
-        }
-
-    companion object {
-        const val SEATS_PER_CELL = 2
-    }
-}
+    val need: Int,
+)
 
 /**
- * Un niveau : la cour ([width] x [height]) et ses minibus, les étals qui gênent ([blocks]),
- * la file des voyageurs (dans l'ordre) et le nombre de places à quai ([slots]).
- * Si [mystery], seuls les premiers voyageurs de la file montrent leur destination.
+ * Une liaison possible entre deux îles voisines en ligne droite (aucune île entre elles).
+ * [a] est toujours l'île la plus en haut ou la plus à gauche.
  */
-data class Level(
+data class Link(
+    val id: Int,
+    val a: Int,
+    val b: Int,
+    val horizontal: Boolean,
+)
+
+/**
+ * Un niveau : l'étang ([width] x [height]) et ses îles. Les liaisons possibles et celles qui se
+ * croisent sont calculées une fois pour toutes.
+ */
+class Level(
     val width: Int,
     val height: Int,
-    val buses: List<Bus>,
-    val queue: List<Dest>,
-    val slots: Int,
-    val blocks: Set<Cell> = emptySet(),
-    val mystery: Boolean = false,
+    val islands: List<Island>,
 ) {
-    val dests: List<Dest> get() = buses.map { it.dest }.distinct().sortedBy { it.ordinal }
+    val links: List<Link>
+
+    /** Pour chaque île, les liaisons qui la touchent. */
+    val linksOf: List<List<Int>>
+
+    /** Pour chaque liaison, celles qu'elle croiserait. */
+    val crossings: List<List<Int>>
+
+    init {
+        require(islands.withIndex().all { (i, island) -> island.id == i }) { "Les îles sont numérotées dans l'ordre" }
+        require(islands.all { it.x in 0 until width && it.y in 0 until height }) { "Île hors de l'étang" }
+        require(islands.map { it.x to it.y }.toSet().size == islands.size) { "Deux îles sur la même case" }
+        links = buildLinks()
+        linksOf = islands.map { island -> links.filter { it.a == island.id || it.b == island.id }.map { it.id } }
+        crossings = links.map { link -> links.filter { crosses(link, it) }.map { it.id } }
+    }
+
+    fun islandAt(
+        x: Int,
+        y: Int,
+    ): Island? = islands.firstOrNull { it.x == x && it.y == y }
+
+    /** L'île à l'autre bout de la liaison [linkId] vue depuis [islandId]. */
+    fun other(
+        linkId: Int,
+        islandId: Int,
+    ): Int = links[linkId].let { if (it.a == islandId) it.b else it.a }
+
+    /** La liaison entre deux îles, si elles sont voisines. */
+    fun linkBetween(
+        first: Int,
+        second: Int,
+    ): Link? = links.firstOrNull { (it.a == first && it.b == second) || (it.a == second && it.b == first) }
+
+    private fun buildLinks(): List<Link> {
+        val found = ArrayList<Link>()
+        for (island in islands) {
+            neighbour(island, 1, 0)?.let { found += Link(found.size, island.id, it.id, horizontal = true) }
+            neighbour(island, 0, 1)?.let { found += Link(found.size, island.id, it.id, horizontal = false) }
+        }
+        return found
+    }
+
+    private fun neighbour(
+        from: Island,
+        dx: Int,
+        dy: Int,
+    ): Island? {
+        var x = from.x + dx
+        var y = from.y + dy
+        while (x < width && y < height) {
+            islandAt(x, y)?.let { return it }
+            x += dx
+            y += dy
+        }
+        return null
+    }
+
+    private fun crosses(
+        first: Link,
+        second: Link,
+    ): Boolean {
+        if (first.horizontal == second.horizontal) return false
+        val h = if (first.horizontal) first else second
+        val v = if (first.horizontal) second else first
+        val y = islands[h.a].y
+        val x = islands[v.a].x
+        return x > islands[h.a].x && x < islands[h.b].x && y > islands[v.a].y && y < islands[v.b].y
+    }
+
+    override fun equals(other: Any?): Boolean =
+        other is Level && width == other.width && height == other.height && islands == other.islands
+
+    override fun hashCode(): Int = (width * PRIME + height) * PRIME + islands.hashCode()
+
+    override fun toString(): String = "Level($width x $height, $islands)"
 
     companion object {
-        /** Voyageurs dont la destination reste visible en tête d'une file « mystère ». */
-        const val MYSTERY_VISIBLE = 4
+        const val MAX_BRIDGES = 2
+        private const val PRIME = 31
     }
 }

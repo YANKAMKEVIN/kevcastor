@@ -1,100 +1,77 @@
 package dev.kevin.kevcastor.domain.solver
 
 import dev.kevin.kevcastor.domain.model.GameState
-import dev.kevin.kevcastor.domain.model.MoveResult
+import dev.kevin.kevcastor.domain.model.Level
 import dev.kevin.kevcastor.domain.model.Status
 import dev.kevin.kevcastor.domain.rules.Rules
 
-enum class Verdict { WINNABLE, DEAD, UNKNOWN }
-
-/** Résultat d'une recherche : verdict, et la suite de minibus à sortir si la partie est gagnable. */
+/**
+ * Résultat d'une recherche : les solutions trouvées (deux au plus, pour prouver l'unicité), le nombre
+ * de paris qu'il a fallu ([guesses], 0 si la déduction pure suffit) et si la recherche a été coupée.
+ */
 data class Solution(
-    val verdict: Verdict,
-    val moves: List<Int> = emptyList(),
-    val nodes: Int = 0,
-)
+    val solutions: List<List<Int>>,
+    val guesses: Int,
+    val exhausted: Boolean,
+) {
+    val isUnique: Boolean get() = !exhausted && solutions.size == 1
+
+    val first: List<Int>? get() = solutions.firstOrNull()
+}
 
 /**
- * Solveur : recherche en profondeur avec mémoire des impasses. Sert à vérifier les niveaux,
- * à signaler une impasse au joueur dès qu'elle se crée et à donner un indice qui s'explique.
+ * Solveur : déduction (voir [Bounds]) puis paris avec retour arrière. Sert à vérifier que chaque
+ * niveau a une solution et une seule, à mesurer sa difficulté et à nourrir les indices.
  */
 object Solver {
-    const val DEFAULT_BUDGET = 60_000
+    const val DEFAULT_BUDGET = 20_000
+    private const val UNIQUENESS = 2
 
+    /** Cherche jusqu'à [limit] solutions du niveau, en partant éventuellement des ponts [fixed] (-1 : libre). */
     fun solve(
+        level: Level,
+        limit: Int = UNIQUENESS,
+        budget: Int = DEFAULT_BUDGET,
+        atLeast: List<Int>? = null,
+    ): Solution {
+        val bounds = Bounds(level)
+        atLeast?.forEachIndexed { id, count -> bounds.lo[id] = count }
+        val search = Search(level, limit, budget)
+        search.run(bounds)
+        return Solution(search.found, search.guesses, search.nodes > budget)
+    }
+
+    /** Vrai si les ponts déjà posés peuvent encore mener à une solution. */
+    fun canComplete(
         state: GameState,
         budget: Int = DEFAULT_BUDGET,
-    ): Solution {
-        if (state.status == Status.WON) return Solution(Verdict.WINNABLE)
-        if (state.status == Status.LOST) return Solution(Verdict.DEAD)
-        val search = Search(budget)
-        val path = ArrayList<Int>()
-        val verdict = search.run(state, path)
-        return Solution(verdict, if (verdict == Verdict.WINNABLE) path.reversed() else emptyList(), search.nodes)
-    }
+    ): Boolean = solve(state.level, limit = 1, budget = budget, atLeast = state.bridges).solutions.isNotEmpty()
 
     private class Search(
+        private val level: Level,
+        private val limit: Int,
         private val budget: Int,
     ) {
-        private val dead = HashSet<Key>()
+        val found = ArrayList<List<Int>>()
+        var guesses = 0
         var nodes = 0
 
-        /** [path] reçoit les coups gagnants, du dernier au premier. */
-        fun run(
-            state: GameState,
-            path: MutableList<Int>,
-        ): Verdict {
-            val key = keyOf(state)
-            if (key in dead) return Verdict.DEAD
-            if (++nodes > budget) return Verdict.UNKNOWN
-            var unknown = false
-            for (busId in ordered(state)) {
-                val next = (Rules.tap(state, busId) as? MoveResult.Moved)?.state ?: continue
-                val verdict =
-                    when (next.status) {
-                        Status.WON -> Verdict.WINNABLE
-                        Status.LOST -> Verdict.DEAD
-                        Status.PLAYING -> run(next, path)
-                    }
-                if (verdict == Verdict.WINNABLE) {
-                    path += busId
-                    return verdict
-                }
-                if (verdict == Verdict.UNKNOWN) unknown = true
+        fun run(bounds: Bounds) {
+            if (found.size >= limit || ++nodes > budget) return
+            if (!bounds.propagate()) return
+            if (bounds.isFixed) {
+                val bridges = bounds.lo.toList()
+                if (Rules.components(GameState(level, bridges, Status.PLAYING)).size == 1) found += bridges
+                return
             }
-            if (unknown) return Verdict.UNKNOWN
-            dead += key
-            return Verdict.DEAD
-        }
-
-        /** Les minibus attendus par les prochains voyageurs d'abord : la recherche trouve vite. */
-        private fun ordered(state: GameState): List<Int> {
-            val level = state.level
-            val soon = level.queue.subList(state.served, minOf(level.queue.size, state.served + LOOKAHEAD))
-            return Rules.exitable(state).sortedBy { id ->
-                val i = soon.indexOf(level.buses[id].dest)
-                if (i < 0) LOOKAHEAD else i
+            val pick = bounds.lo.indices.filter { bounds.lo[it] < bounds.hi[it] }.minBy { bounds.hi[it] - bounds.lo[it] }
+            guesses++
+            for (value in bounds.hi[pick] downTo bounds.lo[pick]) {
+                val branch = bounds.copy()
+                branch.lo[pick] = value
+                branch.hi[pick] = value
+                run(branch)
             }
         }
     }
-
-    private data class Key(
-        val yard: Long,
-        val quay: Long,
-    )
-
-    /** La position des minibus à quai ne change rien à l'issue : clé triée. */
-    private fun keyOf(state: GameState): Key {
-        var packed = 0L
-        state.quay
-            .filterNotNull()
-            .map { (it.busId shl BOARD_BITS) or it.boarded }
-            .sorted()
-            .forEach { packed = packed * PACK_BASE + it + 1 }
-        return Key(state.yard, packed)
-    }
-
-    private const val LOOKAHEAD = 8
-    private const val BOARD_BITS = 3
-    private const val PACK_BASE = 513L
 }
