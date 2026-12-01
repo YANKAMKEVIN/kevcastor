@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">ফিরে যান</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">লেভেল %1$d আবার শুরু করুন</string>
+    <string name="home_daily_locked">লেভেল %1$d থেকে আজকের পুকুর</string>
+    <string name="home_daily_done">আজকের পুকুর শেষ</string>
+    <string name="home_daily_pitch">প্রতিদিন একটি পুকুর, সবার জন্য একই</string>
+    <plurals name="stars">
+        <item quantity="one">%1$dটি তারা</item>
+        <item quantity="other">%1$dটি তারা</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$dটি লেভেল পরে সিন্দুক</item>
+        <item quantity="other">%1$dটি লেভেল পরে সিন্দুক</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">টানা %1$d দিন</item>
+        <item quantity="other">টানা %1$d দিন</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">শাপলা পুকুর</string>
+    <string name="stage_1">নলখাগড়ার নদী</string>
+    <string name="stage_2">ডিঙির হ্রদ</string>
+    <string name="stage_3">বকের বিল</string>
+    <string name="stage_4">ম্যানগ্রোভ বদ্বীপ</string>
+    <string name="stage_5">মহানদী</string>
+
+    <!-- Partie -->
+    <string name="game_level">লেভেল %1$d</string>
+    <string name="game_daily">আজকের পুকুর</string>
+    <string name="game_hard">কঠিন লেভেল</string>
+    <string name="game_beyond">নদীর ওপারে</string>
+    <string name="game_pause">বিরতি</string>
+    <string name="game_done_short">দ্বীপ প্রস্তুত</string>
+    <string name="game_done">%2$dটির মধ্যে %1$dটি দ্বীপ প্রস্তুত</string>
+    <plurals name="island_label">
+        <item quantity="one">দ্বীপ %1$d, %2$dটি সেতু চায়, আছে %3$dটি</item>
+        <item quantity="other">দ্বীপ %1$d, %2$dটি সেতু চায়, আছে %3$dটি</item>
+    </plurals>
+    <string name="island_done">সম্পূর্ণ</string>
+    <string name="island_over">অনেক বেশি সেতু</string>
+    <string name="island_open">অসম্পূর্ণ</string>
+    <plurals name="link_label">
+        <item quantity="one">দ্বীপ %1$d আর দ্বীপ %2$d-এর মধ্যে পথ: %3$dটি সেতু</item>
+        <item quantity="other">দ্বীপ %1$d আর দ্বীপ %2$d-এর মধ্যে পথ: %3$dটি সেতু</item>
+    </plurals>
+    <string name="link_action">সেতু বসান বা সরান</string>
+    <string name="tool_undo">পূর্বাবস্থা</string>
+    <string name="tool_hint">সংকেত</string>
+    <string name="tool_restart">আবার খেলুন</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">এক দ্বীপ থেকে আরেক দ্বীপে আঙুল টানুন: একটি সেতু বসে যায়।</string>
+    <string name="lesson_double">একই কাজ আবার করুন: সেতুটি দ্বিগুণ হয়।</string>
+    <string name="lesson_count">সংখ্যাটি বলে কতগুলো সেতু দ্বীপকে ছোঁয়, কম-বেশি নয়।</string>
+    <string name="lesson_crossing">দুটি সেতু কখনো একে অপরকে কাটে না। এখানে কোনটি বসবে?</string>
+    <string name="hint_only_way">%1$d লেখা এই দ্বীপের শুধু একটি সম্ভাব্য প্রতিবেশী বাকি: সেতুগুলো ওদিকেই যায়।</string>
+    <plurals name="hint_all_needed">
+        <item quantity="one">%1$d লেখা এই দ্বীপের প্রতিবেশী মাত্র %2$dটি: সম্ভাব্য সব সেতুই দরকার।</item>
+        <item quantity="other">%1$d লেখা এই দ্বীপের প্রতিবেশী মাত্র %2$dটি: সম্ভাব্য সব সেতুই দরকার।</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="one">%1$d লেখা এই দ্বীপের প্রতিবেশী মাত্র %2$dটি: অন্যদিকে সর্বোচ্চ হলেও এখানে একটি সেতু যাবে।</item>
+        <item quantity="other">%1$d লেখা এই দ্বীপের প্রতিবেশী মাত্র %2$dটি: অন্যদিকে সর্বোচ্চ হলেও এখানে একটি সেতু যাবে।</item>
+    </plurals>
+    <string name="hint_chain">লম্বা যুক্তি: এই সেতু একমাত্র সমাধানের অংশ। কেন, খুঁজে বের করুন!</string>
+    <string name="hint_over">%1$d লেখা এই দ্বীপে অনেক বেশি সেতু: এখান থেকে একটি সরান।</string>
+    <string name="hint_wrong">এই সেতু কানাগলিতে নিয়ে যায়: সরিয়ে ফেলুন।</string>
+    <string name="hint_none">নিশ্চিত কোনো পরামর্শ নেই: কম প্রতিবেশীর দ্বীপগুলো দেখুন।</string>
+    <string name="fault_over">এই দ্বীপ %1$dটি সেতু চায়, একটিও বেশি নয়।</string>
+    <string name="fault_cut">এই দ্বীপগুলো সম্পূর্ণ, কিন্তু বাকিদের থেকে বিচ্ছিন্ন: সব যুক্ত থাকতে হবে।</string>
+    <string name="blocked_crossing">নিষেধ: দুটি সেতু কখনো একে অপরকে কাটে না।</string>
+    <string name="upcoming">লেভেল %1$d: %2$s</string>
+    <string name="feature_big_pond">আরও বড় পুকুর</string>
+    <string name="feature_hungry">পেটুক দ্বীপ, ৮টি পর্যন্ত সেতু</string>
+    <string name="feature_deep_water">গভীর জল, ধাপে ধাপে যুক্তি দিয়ে</string>
+
+    <!-- Pause -->
+    <string name="pause_title">বিরতি</string>
+    <string name="pause_saved">আপনার কাজ সংরক্ষিত, সেতু ধরে ধরে।</string>
+    <string name="pause_resume">চালিয়ে যান</string>
+    <string name="pause_restart">নতুন করে শুরু</string>
+    <string name="pause_home">প্রধান পাতা</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">সেতু তৈরি!</string>
+    <string name="win_title_1">সব যুক্ত!</string>
+    <string name="win_title_2">দারুণ কাজ!</string>
+    <string name="win_title_3">কোসি গর্বিত!</string>
+    <string name="win_title_4">নদী বশ হলো!</string>
+    <string name="win_title_5">বিভারের মতো কাজ!</string>
+    <string name="win_title_6">শক্ত হয়ে দাঁড়িয়ে!</string>
+    <string name="win_title_7">পথ খোলা!</string>
+    <string name="win_perfect">%1$dটি সেতু, কোনো সংকেত বা পূর্বাবস্থা ছাড়া: প্রথম চেষ্টাতেই!</string>
+    <string name="win_no_hint">%1$dটি সেতু, একটিও সংকেত ছাড়া।</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$dটি সেতু বসানো হলো, %1$dটি সংকেত নিয়ে।</item>
+        <item quantity="other">%2$dটি সেতু বসানো হলো, %1$dটি সংকেত নিয়ে।</item>
+    </plurals>
+    <string name="win_chest_open">সিন্দুক খুলেছে! “%1$s” সিল আপনার খাতায় যুক্ত হলো।</string>
+    <string name="win_unlock">পরের লেভেলে: %1$s।</string>
+    <string name="win_continue">এগিয়ে যান</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_music">সংগীত</string>
+    <string name="settings_sfx">শব্দ প্রভাব</string>
+    <string name="settings_haptics">কম্পন</string>
+    <string name="how_title">কীভাবে খেলবেন</string>
+    <string name="how_1">এক দ্বীপ থেকে প্রতিবেশী দ্বীপে সরলরেখায় আঙুল টানুন: একটি সেতু বসে। আবার করুন: দ্বিগুণ হয়। তৃতীয়বার: মুছে যায়।</string>
+    <string name="how_2">প্রতিটি দ্বীপের সংখ্যা বলে কতগুলো সেতু তাকে ছোঁবে, কম-বেশি নয়।</string>
+    <string name="how_3">দুটি সেতু কখনো একে অপরকে কাটে না, আর শেষে সব দ্বীপ যুক্ত থাকতে হবে।</string>
+    <string name="how_4">পূর্বাবস্থা, সংকেত আর নতুন করে শুরু বিনামূল্যে ও সীমাহীন। সংকেত তার যুক্তি ব্যাখ্যা করে।</string>
+    <string name="settings_fair">এখানে কোনো বিজ্ঞাপন, কেনাকাটা, লাইফ, অপেক্ষা বা অ্যাকাউন্ট নেই। সবকিছু অফলাইনে চলে।</string>
+    <string name="settings_reset">আমার অগ্রগতি মুছুন</string>
+    <string name="settings_reset_confirm">সব মুছতে আবার ছুঁয়ে দিন</string>
+    <string name="settings_version">সংস্করণ %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">বিভারের খাতা</string>
+    <string name="album_progress">%1$d / %2$d লেভেল</string>
+    <string name="album_locked">লেভেল %1$d-এ খুলবে</string>
+    <string name="album_stamp_done">সিল পাওয়া গেছে</string>
+    <string name="album_stamp_todo">সিল জেতা বাকি</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">সেরা ধারাবাহিকতা: %1$d দিন</item>
+        <item quantity="other">সেরা ধারাবাহিকতা: %1$d দিন</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">আর নদীর ওপারে %1$dটি লেভেল জেতা হয়েছে।</item>
+        <item quantity="other">আর নদীর ওপারে %1$dটি লেভেল জেতা হয়েছে।</item>
+    </plurals>
+    <string name="settings_language">ভাষা</string>
+    <string name="language_device">ফোনের ভাষা</string>
+</resources>

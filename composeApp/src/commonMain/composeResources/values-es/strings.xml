@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Atrás</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Continuar el nivel %1$d</string>
+    <string name="home_daily_locked">Estanque del día desde el nivel %1$d</string>
+    <string name="home_daily_done">Estanque del día superado</string>
+    <string name="home_daily_pitch">Un estanque al día, el mismo para todos</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d estrella</item>
+        <item quantity="other">%1$d estrellas</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Cofre en %1$d nivel</item>
+        <item quantity="other">Cofre en %1$d niveles</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d día seguido</item>
+        <item quantity="other">%1$d días seguidos</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">Estanque de los Nenúfares</string>
+    <string name="stage_1">Río de los Juncos</string>
+    <string name="stage_2">Lago de las Piraguas</string>
+    <string name="stage_3">Charca de las Garzas</string>
+    <string name="stage_4">Delta de los Manglares</string>
+    <string name="stage_5">Gran Río</string>
+
+    <!-- Partie -->
+    <string name="game_level">Nivel %1$d</string>
+    <string name="game_daily">Estanque del día</string>
+    <string name="game_hard">Nivel difícil</string>
+    <string name="game_beyond">Más allá del río</string>
+    <string name="game_pause">Pausa</string>
+    <string name="game_done_short">islas listas</string>
+    <string name="game_done">%1$d de %2$d islas listas</string>
+    <plurals name="island_label">
+        <item quantity="one">Isla %1$d, quiere %2$d puente, tiene %3$d</item>
+        <item quantity="other">Isla %1$d, quiere %2$d puentes, tiene %3$d</item>
+    </plurals>
+    <string name="island_done">completa</string>
+    <string name="island_over">demasiados puentes</string>
+    <string name="island_open">por completar</string>
+    <plurals name="link_label">
+        <item quantity="one">Paso entre la isla %1$d y la isla %2$d: %3$d puente</item>
+        <item quantity="other">Paso entre la isla %1$d y la isla %2$d: %3$d puentes</item>
+    </plurals>
+    <string name="link_action">Poner o quitar un puente</string>
+    <string name="tool_undo">Deshacer</string>
+    <string name="tool_hint">Pista</string>
+    <string name="tool_restart">Repetir</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Desliza el dedo de una isla a otra: aparece un puente.</string>
+    <string name="lesson_double">Repite el mismo gesto: el puente se vuelve doble.</string>
+    <string name="lesson_count">El número indica cuántos puentes tocan la isla, ni más ni menos.</string>
+    <string name="lesson_crossing">Dos puentes nunca se cruzan. ¿Cuál va aquí?</string>
+    <string name="hint_only_way">Esta isla de %1$d solo tiene una vecina posible: sus puentes van por ahí.</string>
+    <plurals name="hint_all_needed">
+        <item quantity="one">Esta isla de %1$d solo tiene %2$d vecina: necesita todos los puentes posibles.</item>
+        <item quantity="other">Esta isla de %1$d solo tiene %2$d vecinas: necesita todos los puentes posibles.</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="one">Esta isla de %1$d solo tiene %2$d vecina: aunque las demás estén al máximo, aquí va un puente.</item>
+        <item quantity="other">Esta isla de %1$d solo tiene %2$d vecinas: aunque las demás estén al máximo, aquí va un puente.</item>
+    </plurals>
+    <string name="hint_chain">Deducción más larga: este puente forma parte de la única solución. ¡Descubre por qué!</string>
+    <string name="hint_over">Esta isla de %1$d tiene demasiados puentes: quita uno aquí.</string>
+    <string name="hint_wrong">Este puente lleva a un callejón sin salida: quítalo.</string>
+    <string name="hint_none">Nada seguro que aconsejar: mira las islas con pocas vecinas.</string>
+    <string name="fault_over">Esta isla quiere %1$d puentes, ni uno más.</string>
+    <string name="fault_cut">Estas islas están completas pero separadas del resto: todo debe estar unido.</string>
+    <string name="blocked_crossing">Prohibido: dos puentes nunca se cruzan.</string>
+    <string name="upcoming">Nivel %1$d: %2$s</string>
+    <string name="feature_big_pond">estanques más grandes</string>
+    <string name="feature_hungry">las islas glotonas, hasta 8 puentes</string>
+    <string name="feature_deep_water">las aguas profundas, con deducciones en cadena</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pausa</string>
+    <string name="pause_saved">Tu obra está guardada, puente a puente.</string>
+    <string name="pause_resume">Continuar</string>
+    <string name="pause_restart">Empezar de nuevo</string>
+    <string name="pause_home">Inicio</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">¡Puente construido!</string>
+    <string name="win_title_1">¡Todo unido!</string>
+    <string name="win_title_2">¡Buena obra!</string>
+    <string name="win_title_3">¡Kossi está orgulloso!</string>
+    <string name="win_title_4">¡Río domado!</string>
+    <string name="win_title_5">¡Trabajo de castor!</string>
+    <string name="win_title_6">¡Se sostiene!</string>
+    <string name="win_title_7">¡Paso abierto!</string>
+    <string name="win_perfect">%1$d puentes puestos sin pistas ni deshacer: ¡a la primera!</string>
+    <string name="win_no_hint">%1$d puentes puestos sin una sola pista.</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d puentes puestos, con %1$d pista.</item>
+        <item quantity="other">%2$d puentes puestos, con %1$d pistas.</item>
+    </plurals>
+    <string name="win_chest_open">¡Cofre abierto! El sello «%1$s» se une a tu cuaderno.</string>
+    <string name="win_unlock">En el próximo nivel: %1$s.</string>
+    <string name="win_continue">Continuar</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_music">Música</string>
+    <string name="settings_sfx">Efectos de sonido</string>
+    <string name="settings_haptics">Vibración</string>
+    <string name="how_title">Cómo jugar</string>
+    <string name="how_1">Desliza el dedo de una isla a su vecina en línea recta: aparece un puente. Repítelo: se vuelve doble. Una tercera vez: desaparece.</string>
+    <string name="how_2">El número de cada isla indica cuántos puentes deben tocarla, ni más ni menos.</string>
+    <string name="how_3">Dos puentes nunca se cruzan y, al final, todas las islas deben estar unidas.</string>
+    <string name="how_4">Deshacer, la pista y empezar de nuevo son gratis e ilimitados. La pista explica su razonamiento.</string>
+    <string name="settings_fair">Aquí no hay anuncios, ni compras, ni vidas, ni esperas, ni cuenta. Todo se juega sin conexión.</string>
+    <string name="settings_reset">Borrar mi progreso</string>
+    <string name="settings_reset_confirm">Toca otra vez para borrarlo todo</string>
+    <string name="settings_version">Versión %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Cuaderno del castor</string>
+    <string name="album_progress">%1$d / %2$d niveles</string>
+    <string name="album_locked">Se abre en el nivel %1$d</string>
+    <string name="album_stamp_done">Sello conseguido</string>
+    <string name="album_stamp_todo">Sello por ganar</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">mejor racha: %1$d día</item>
+        <item quantity="other">mejor racha: %1$d días</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">Y %1$d nivel ganado más allá del río.</item>
+        <item quantity="other">Y %1$d niveles ganados más allá del río.</item>
+    </plurals>
+    <string name="settings_language">Idioma</string>
+    <string name="language_device">Idioma del teléfono</string>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">वापस</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">स्तर %1$d फिर से शुरू करें</string>
+    <string name="home_daily_locked">आज का तालाब स्तर %1$d से</string>
+    <string name="home_daily_done">आज का तालाब पूरा हुआ</string>
+    <string name="home_daily_pitch">हर दिन एक तालाब, सबके लिए एक जैसा</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d तारा</item>
+        <item quantity="other">%1$d तारे</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d स्तर बाद संदूक</item>
+        <item quantity="other">%1$d स्तर बाद संदूक</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">लगातार %1$d दिन</item>
+        <item quantity="other">लगातार %1$d दिन</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">कमल का तालाब</string>
+    <string name="stage_1">सरकंडों की नदी</string>
+    <string name="stage_2">डोंगियों की झील</string>
+    <string name="stage_3">बगुलों का पोखर</string>
+    <string name="stage_4">मैंग्रोव डेल्टा</string>
+    <string name="stage_5">महानदी</string>
+
+    <!-- Partie -->
+    <string name="game_level">स्तर %1$d</string>
+    <string name="game_daily">आज का तालाब</string>
+    <string name="game_hard">कठिन स्तर</string>
+    <string name="game_beyond">नदी के उस पार</string>
+    <string name="game_pause">विराम</string>
+    <string name="game_done_short">द्वीप तैयार</string>
+    <string name="game_done">%2$d में से %1$d द्वीप तैयार</string>
+    <plurals name="island_label">
+        <item quantity="one">द्वीप %1$d, %2$d पुल चाहिए, %3$d हैं</item>
+        <item quantity="other">द्वीप %1$d, %2$d पुल चाहिए, %3$d हैं</item>
+    </plurals>
+    <string name="island_done">पूरा</string>
+    <string name="island_over">बहुत ज़्यादा पुल</string>
+    <string name="island_open">अधूरा</string>
+    <plurals name="link_label">
+        <item quantity="one">द्वीप %1$d और द्वीप %2$d के बीच का रास्ता: %3$d पुल</item>
+        <item quantity="other">द्वीप %1$d और द्वीप %2$d के बीच का रास्ता: %3$d पुल</item>
+    </plurals>
+    <string name="link_action">पुल लगाएँ या हटाएँ</string>
+    <string name="tool_undo">पूर्ववत</string>
+    <string name="tool_hint">संकेत</string>
+    <string name="tool_restart">फिर खेलें</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">एक द्वीप से दूसरे तक उँगली खिसकाएँ: एक पुल बन जाता है।</string>
+    <string name="lesson_double">वही इशारा दोबारा करें: पुल दोहरा हो जाता है।</string>
+    <string name="lesson_count">अंक बताता है कि द्वीप को कितने पुल छूते हैं, न ज़्यादा न कम।</string>
+    <string name="lesson_crossing">दो पुल कभी एक-दूसरे को नहीं काटते। यहाँ कौन-सा लगेगा?</string>
+    <string name="hint_only_way">%1$d वाले इस द्वीप का बस एक संभावित पड़ोसी बचा है: इसके पुल उधर ही जाते हैं।</string>
+    <plurals name="hint_all_needed">
+        <item quantity="one">%1$d वाले इस द्वीप का केवल %2$d पड़ोसी है: इसे सारे संभव पुल चाहिए।</item>
+        <item quantity="other">%1$d वाले इस द्वीप के केवल %2$d पड़ोसी हैं: इसे सारे संभव पुल चाहिए।</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="one">%1$d वाले इस द्वीप का केवल %2$d पड़ोसी है: बाकी जगह पूरे पुल हों तब भी एक पुल यहाँ लगेगा।</item>
+        <item quantity="other">%1$d वाले इस द्वीप के केवल %2$d पड़ोसी हैं: बाकी जगह पूरे पुल हों तब भी एक पुल यहाँ लगेगा।</item>
+    </plurals>
+    <string name="hint_chain">लंबा तर्क: यह पुल एकमात्र हल का हिस्सा है। सोचिए क्यों!</string>
+    <string name="hint_over">%1$d वाले इस द्वीप पर बहुत ज़्यादा पुल हैं: यहाँ से एक हटाएँ।</string>
+    <string name="hint_wrong">यह पुल बंद गली में ले जाता है: इसे हटाएँ।</string>
+    <string name="hint_none">पक्का कोई सुझाव नहीं: कम पड़ोसियों वाले द्वीपों को देखें।</string>
+    <string name="fault_over">इस द्वीप को %1$d पुल चाहिए, एक भी ज़्यादा नहीं।</string>
+    <string name="fault_cut">ये द्वीप पूरे हैं पर बाकी से कटे हुए हैं: सब कुछ जुड़ा होना चाहिए।</string>
+    <string name="blocked_crossing">मना है: दो पुल कभी एक-दूसरे को नहीं काटते।</string>
+    <string name="upcoming">स्तर %1$d: %2$s</string>
+    <string name="feature_big_pond">बड़े तालाब</string>
+    <string name="feature_hungry">भूखे द्वीप, 8 पुलों तक</string>
+    <string name="feature_deep_water">गहरा पानी, कड़ी-दर-कड़ी तर्क से</string>
+
+    <!-- Pause -->
+    <string name="pause_title">विराम</string>
+    <string name="pause_saved">आपका काम सहेजा गया है, पुल-दर-पुल।</string>
+    <string name="pause_resume">जारी रखें</string>
+    <string name="pause_restart">फिर से शुरू करें</string>
+    <string name="pause_home">मुख्य पृष्ठ</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">पुल बन गया!</string>
+    <string name="win_title_1">सब जुड़ गया!</string>
+    <string name="win_title_2">बढ़िया काम!</string>
+    <string name="win_title_3">कोसी को गर्व है!</string>
+    <string name="win_title_4">नदी काबू में!</string>
+    <string name="win_title_5">ऊदबिलाव जैसा काम!</string>
+    <string name="win_title_6">मज़बूती से टिका है!</string>
+    <string name="win_title_7">रास्ता खुला!</string>
+    <string name="win_perfect">%1$d पुल बिना संकेत और बिना पूर्ववत के: पहली ही बार में!</string>
+    <string name="win_no_hint">%1$d पुल बिना एक भी संकेत के।</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d पुल लगाए, %1$d संकेत के साथ।</item>
+        <item quantity="other">%2$d पुल लगाए, %1$d संकेतों के साथ।</item>
+    </plurals>
+    <string name="win_chest_open">संदूक खुल गया! मुहर “%1$s” आपकी कॉपी में जुड़ गई।</string>
+    <string name="win_unlock">अगले स्तर में: %1$s।</string>
+    <string name="win_continue">आगे बढ़ें</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_music">संगीत</string>
+    <string name="settings_sfx">ध्वनि प्रभाव</string>
+    <string name="settings_haptics">कंपन</string>
+    <string name="how_title">कैसे खेलें</string>
+    <string name="how_1">एक द्वीप से उसके पड़ोसी तक सीधी रेखा में उँगली खिसकाएँ: एक पुल बनता है। फिर करें: पुल दोहरा हो जाता है। तीसरी बार: गायब हो जाता है।</string>
+    <string name="how_2">हर द्वीप का अंक बताता है कि उसे कितने पुल छूने चाहिए, न ज़्यादा न कम।</string>
+    <string name="how_3">दो पुल कभी एक-दूसरे को नहीं काटते, और अंत में सभी द्वीप जुड़े होने चाहिए।</string>
+    <string name="how_4">पूर्ववत, संकेत और फिर से शुरू करना मुफ़्त और असीमित हैं। संकेत अपना तर्क समझाता है।</string>
+    <string name="settings_fair">यहाँ न विज्ञापन, न ख़रीदारी, न जीवन, न इंतज़ार, न खाता। सब कुछ बिना इंटरनेट के चलता है।</string>
+    <string name="settings_reset">मेरी प्रगति मिटाएँ</string>
+    <string name="settings_reset_confirm">सब मिटाने के लिए फिर से छुएँ</string>
+    <string name="settings_version">संस्करण %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">ऊदबिलाव की कॉपी</string>
+    <string name="album_progress">%1$d / %2$d स्तर</string>
+    <string name="album_locked">स्तर %1$d पर खुलेगा</string>
+    <string name="album_stamp_done">मुहर मिली</string>
+    <string name="album_stamp_todo">मुहर जीतनी है</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">सबसे लंबा सिलसिला: %1$d दिन</item>
+        <item quantity="other">सबसे लंबा सिलसिला: %1$d दिन</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">और नदी के उस पार %1$d स्तर जीता।</item>
+        <item quantity="other">और नदी के उस पार %1$d स्तर जीते।</item>
+    </plurals>
+    <string name="settings_language">भाषा</string>
+    <string name="language_device">फ़ोन की भाषा</string>
+</resources>

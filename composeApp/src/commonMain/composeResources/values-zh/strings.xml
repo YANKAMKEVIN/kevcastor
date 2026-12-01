@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">返回</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_daily_locked">第 %1$d 关起开放每日池塘</string>
+    <string name="home_daily_done">今日池塘已完成</string>
+    <string name="home_daily_pitch">每天一个池塘，人人相同</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d 颗星</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">再过 %1$d 关开宝箱</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">连续 %1$d 天</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">睡莲池</string>
+    <string name="stage_1">芦苇河</string>
+    <string name="stage_2">独木舟湖</string>
+    <string name="stage_3">苍鹭塘</string>
+    <string name="stage_4">红树林三角洲</string>
+    <string name="stage_5">大河</string>
+
+    <!-- Partie -->
+    <string name="game_level">第 %1$d 关</string>
+    <string name="game_daily">每日池塘</string>
+    <string name="game_hard">困难关卡</string>
+    <string name="game_beyond">河的彼岸</string>
+    <string name="game_pause">暂停</string>
+    <string name="game_done_short">座岛已完成</string>
+    <string name="game_done">已完成 %1$d / %2$d 座岛</string>
+    <plurals name="island_label">
+        <item quantity="other">岛 %1$d，需要 %2$d 座桥，已有 %3$d 座</item>
+    </plurals>
+    <string name="island_done">已完成</string>
+    <string name="island_over">桥太多了</string>
+    <string name="island_open">待完成</string>
+    <plurals name="link_label">
+        <item quantity="other">岛 %1$d 与岛 %2$d 之间的通道：%3$d 座桥</item>
+    </plurals>
+    <string name="link_action">架桥或拆桥</string>
+    <string name="tool_undo">撤销</string>
+    <string name="tool_hint">提示</string>
+    <string name="tool_restart">重玩</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">手指从一座岛滑到另一座岛：架起一座桥。</string>
+    <string name="lesson_double">再做一次同样的动作：桥变成双桥。</string>
+    <string name="lesson_count">数字表示有几座桥连到这座岛，不多不少。</string>
+    <string name="lesson_crossing">两座桥永远不会交叉。这里该架哪一座？</string>
+    <string name="hint_only_way">这座数字 %1$d 的岛只剩一个可能的邻居：桥都通向那里。</string>
+    <plurals name="hint_all_needed">
+        <item quantity="other">这座数字 %1$d 的岛只有 %2$d 个邻居：所有能架的桥都要架。</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="other">这座数字 %1$d 的岛只有 %2$d 个邻居：即使其他方向架满，这里也至少有一座桥。</item>
+    </plurals>
+    <string name="hint_chain">更长的推理：这座桥属于唯一的解法。想想为什么！</string>
+    <string name="hint_over">这座数字 %1$d 的岛桥太多了：在这里拆掉一座。</string>
+    <string name="hint_wrong">这座桥会走进死胡同：拆掉它。</string>
+    <string name="hint_none">暂时没有确定的建议：看看邻居少的岛。</string>
+    <string name="fault_over">这座岛需要 %1$d 座桥，一座也不能多。</string>
+    <string name="fault_cut">这些岛已完成，但与其余部分断开了：所有岛都必须连在一起。</string>
+    <string name="blocked_crossing">不行：两座桥永远不会交叉。</string>
+    <string name="upcoming">第 %1$d 关：%2$s</string>
+    <string name="feature_big_pond">更大的池塘</string>
+    <string name="feature_hungry">贪吃的岛，最多 8 座桥</string>
+    <string name="feature_deep_water">深水区，需要连锁推理</string>
+
+    <!-- Pause -->
+    <string name="pause_title">暂停</string>
+    <string name="pause_saved">你的工地已保存，一桥不落。</string>
+    <string name="pause_resume">继续</string>
+    <string name="pause_restart">重新开始</string>
+    <string name="pause_home">主页</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">桥建好了！</string>
+    <string name="win_title_1">全部连通！</string>
+    <string name="win_title_2">干得漂亮！</string>
+    <string name="win_title_3">科西为你骄傲！</string>
+    <string name="win_title_4">河流被驯服！</string>
+    <string name="win_title_5">河狸级手艺！</string>
+    <string name="win_title_6">稳稳当当！</string>
+    <string name="win_title_7">通道打开！</string>
+    <string name="win_perfect">架了 %1$d 座桥，没用提示也没撤销：一次成功！</string>
+    <string name="win_no_hint">架了 %1$d 座桥，一次提示都没用。</string>
+    <plurals name="win_with_hints">
+        <item quantity="other">架了 %2$d 座桥，用了 %1$d 次提示。</item>
+    </plurals>
+    <string name="win_chest_open">宝箱打开了！印章“%1$s”收入你的手册。</string>
+    <string name="win_unlock">下一关：%1$s。</string>
+    <string name="win_continue">继续</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">设置</string>
+    <string name="settings_music">音乐</string>
+    <string name="settings_sfx">音效</string>
+    <string name="settings_haptics">振动</string>
+    <string name="how_title">玩法</string>
+    <string name="how_1">手指沿直线从一座岛滑到相邻的岛：架起一座桥。再滑一次：变成双桥。第三次：桥消失。</string>
+    <string name="how_2">每座岛上的数字表示必须有几座桥连到它，不多不少。</string>
+    <string name="how_3">两座桥永远不会交叉，最后所有的岛都必须连在一起。</string>
+    <string name="how_4">撤销、提示和重新开始都免费且不限次数。提示会解释它的推理。</string>
+    <string name="settings_fair">这里没有广告、没有内购、没有体力、无需等待、无需账号。全部离线可玩。</string>
+    <string name="settings_reset">清除我的进度</string>
+    <string name="settings_reset_confirm">再点一次即清除全部</string>
+    <string name="settings_version">版本 %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">河狸手册</string>
+    <string name="album_progress">%1$d / %2$d 关</string>
+    <string name="album_locked">第 %1$d 关开放</string>
+    <string name="album_stamp_done">已获得印章</string>
+    <string name="album_stamp_todo">待获得的印章</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">最佳连续：%1$d 天</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">另外在河的彼岸赢了 %1$d 关。</item>
+    </plurals>
+    <string name="settings_language">语言</string>
+    <string name="language_device">手机语言</string>
+</resources>
