@@ -64,7 +64,10 @@ object Solver {
                 if (Rules.components(GameState(level, bridges, Status.PLAYING)).size == 1) found += bridges
                 return
             }
-            val pick = bounds.lo.indices.filter { bounds.lo[it] < bounds.hi[it] }.minBy { bounds.hi[it] - bounds.lo[it] }
+            val pick =
+                bounds.lo.indices
+                    .filter { bounds.lo[it] < bounds.hi[it] }
+                    .minBy { bounds.hi[it] - bounds.lo[it] }
             guesses++
             for (value in bounds.hi[pick] downTo bounds.lo[pick]) {
                 val branch = bounds.copy()

@@ -45,13 +45,27 @@ object Hints {
         state: GameState,
         budget: Int = Solver.DEFAULT_BUDGET,
     ): Hint {
-        val level = state.level
         overloaded(state)?.let { return it }
-        val solution = Solver.solve(level, limit = 1, budget = budget).first ?: return Hint.None
-        val wrong = level.links.firstOrNull { state.bridges[it.id] > solution[it.id] }
-        if (wrong != null) return Hint.Remove(wrong.id, null)
-        local(state)?.let { return it }
-        val next = level.links.firstOrNull { state.bridges[it.id] < solution[it.id] } ?: return Hint.None
+        val solution = Solver.solve(state.level, limit = 1, budget = budget).first ?: return Hint.None
+        return wrong(state, solution) ?: local(state) ?: chain(state, solution) ?: Hint.None
+    }
+
+    /** Un pont posé au-delà de la solution : à retirer. */
+    private fun wrong(
+        state: GameState,
+        solution: List<Int>,
+    ): Hint? =
+        state.level.links
+            .firstOrNull { state.bridges[it.id] > solution[it.id] }
+            ?.let { Hint.Remove(it.id, null) }
+
+    /** Le prochain pont de la solution, quand aucune déduction d'un coup d'œil ne suffit. */
+    private fun chain(
+        state: GameState,
+        solution: List<Int>,
+    ): Hint? {
+        val level = state.level
+        val next = level.links.firstOrNull { state.bridges[it.id] < solution[it.id] } ?: return null
         val from = listOf(next.a, next.b).maxBy { level.islands[it].need }
         return Hint.Add(next.id, from, HintReason.CHAIN)
     }

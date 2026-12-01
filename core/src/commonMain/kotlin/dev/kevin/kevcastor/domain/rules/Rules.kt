@@ -93,7 +93,10 @@ object Rules {
 
     /** Règles enfreintes dans la position : îles surchargées, groupes complets mais coupés du reste. */
     fun faults(state: GameState): List<Fault> {
-        val over = state.level.islands.filter { state.missing(it.id) < 0 }.map { Fault.TooMany(it.id) }
+        val over =
+            state.level.islands
+                .filter { state.missing(it.id) < 0 }
+                .map { Fault.TooMany(it.id) }
         val groups = components(state)
         val cut =
             if (groups.size <= 1) {

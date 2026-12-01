@@ -134,7 +134,11 @@ class GameControllerTest {
             assertEquals(BlockedMove(3, 0, 1), c.state.value.blocked)
             c.onEvent(GameEvent.Bridge(3, 2))
             settle()
-            assertEquals(2, c.state.value.blocked?.stamp)
+            assertEquals(
+                2,
+                c.state.value.blocked
+                    ?.stamp,
+            )
             assertEquals(listOf("build1", "complete1", "blocked", "blocked"), feedback.log)
             // Glisser entre deux îles qui ne se voient pas ne fait rien.
             c.onEvent(GameEvent.Bridge(0, 5))
@@ -207,7 +211,11 @@ class GameControllerTest {
             settle()
             links(c, 0)
             assertNull(c.state.value.hint)
-            assertEquals(2, repo.progress.value.run?.hints)
+            assertEquals(
+                2,
+                repo.progress.value.run
+                    ?.hints,
+            )
             links(c, 0, 1)
             val won = assertIs<Overlay.Won>(c.state.value.overlay)
             assertEquals(2, won.stars)

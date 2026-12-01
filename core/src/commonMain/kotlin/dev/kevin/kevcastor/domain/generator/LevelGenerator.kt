@@ -39,28 +39,40 @@ object LevelGenerator {
         seed: Long,
     ): Level {
         val rng = Mulberry32(seed)
-        var fallback: Level? = null
-        var best: Level? = null
-        var bestGap = Int.MAX_VALUE
-        var found = 0
-        for (attempt in 0 until ATTEMPTS) {
-            val level = grow(params, rng)
-            if (level == null || level.islands.size < params.islands - 1) continue
+        val pick = Pick(params)
+        var attempts = 0
+        while (attempts++ < ATTEMPTS && !pick.done) grow(params, rng)?.let(pick::offer)
+        return checkNotNull(pick.result) { "Aucun niveau à solution unique pour $params (graine $seed)" }
+    }
+
+    /** Tri des candidats : solution unique exigée, puis le nombre de paris, puis la difficulté visée. */
+    private class Pick(
+        private val params: GenParams,
+    ) {
+        private var fallback: Level? = null
+        private var best: Level? = null
+        private var bestGap = Int.MAX_VALUE
+        private var found = 0
+
+        val done: Boolean get() = found >= CANDIDATES || bestGap == 0
+
+        val result: Level? get() = best ?: fallback
+
+        fun offer(level: Level) {
+            if (level.islands.size < params.islands - 1) return
             val solution = Solver.solve(level)
-            if (!solution.isUnique) continue
+            if (!solution.isUnique) return
             if (solution.guesses !in params.minGuesses..params.maxGuesses) {
                 if (fallback == null) fallback = level
-                continue
+                return
             }
-            if (params.target == 0) return level
-            val gap = abs(Difficulty.score(level) - params.target)
+            found++
+            val gap = if (params.target == 0) 0 else abs(Difficulty.score(level) - params.target)
             if (gap < bestGap) {
                 best = level
                 bestGap = gap
             }
-            if (++found >= CANDIDATES || gap == 0) break
         }
-        return checkNotNull(best ?: fallback) { "Aucun niveau à solution unique pour $params (graine $seed)" }
     }
 
     private class Sketch(
