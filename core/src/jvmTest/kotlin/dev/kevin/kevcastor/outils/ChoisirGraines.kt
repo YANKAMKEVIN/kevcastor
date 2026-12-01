@@ -10,7 +10,8 @@ import kotlin.test.Test
 /**
  * Outil de réglage, pas un test : avec `KEV_GRAINES=1`, il génère la rivière et quelques étangs du
  * jour, et imprime pour chacun taille, îles, liaisons, boucles, paris, difficulté et durée. Sert à
- * régler `Campaign.params` et à repérer une graine malheureuse à remplacer dans `Campaign.SEED_FIX`.
+ * régler `Campaign.params`, `Campaign.seed` et vérifier
+ * l'empreinte `CampaignTest.FINGERPRINT` après tout changement de génération.
  *
  * KEV_GRAINES=1 CI=1 ./gradlew --no-daemon :core:jvmTest --tests '*ChoisirGraines*'
  * puis lire core/build/test-results/jvmTest/TEST-dev.kevin.kevcastor.outils.ChoisirGraines.xml

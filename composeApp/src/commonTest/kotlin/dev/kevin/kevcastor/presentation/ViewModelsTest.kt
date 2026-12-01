@@ -148,7 +148,7 @@ class ViewModelsTest {
         }
 
     @Test
-    fun `le carnet tamponne les gares finies et montre la gare en cours`() =
+    fun `le carnet tamponne les etangs finis et montre l etang en cours`() =
         withMain {
             val repo = FakeProgressRepository(Progress(level = 14, stars = List(13) { 3 }, daily = DailyProgress(bestStreak = 6)))
             navigator.open(Route.Album)
