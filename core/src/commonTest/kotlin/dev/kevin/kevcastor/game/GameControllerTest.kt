@@ -314,7 +314,7 @@ class GameControllerTest {
         }
 
     @Test
-    fun `la victoire attend la fin des animations et les sons suivent la scene`() =
+    fun `la victoire attend la fin des animations et laisse voir la grille resolue`() =
         runTest {
             val c = controller(GameMode.Route(1), timing = Timing())
             c.onEvent(GameEvent.Bridge(1, 0))
@@ -323,7 +323,10 @@ class GameControllerTest {
             assertEquals(Overlay.None, c.state.value.overlay)
             assertEquals(listOf("build1"), feedback.log)
             assertTrue(c.scene.isAnimating(currentTime))
-            advanceTimeBy(c.scene.settleAt - currentTime - 1)
+            advanceTimeBy(c.scene.settleAt - currentTime)
+            // Vague finie : la grille résolue reste seule à l'écran un moment.
+            assertFalse(c.scene.isAnimating(currentTime))
+            advanceTimeBy(Timing().solvedHoldMs - 1)
             assertEquals(Overlay.None, c.state.value.overlay)
             advanceTimeBy(2)
             runCurrent()
