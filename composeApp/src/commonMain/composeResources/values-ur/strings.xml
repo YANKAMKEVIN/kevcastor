@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">واپس</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
+    <string name="home_daily_locked">آج کا تالاب لیول %1$d سے</string>
+    <string name="home_daily_done">آج کا تالاب مکمل</string>
+    <string name="home_daily_pitch">ہر دن ایک تالاب، سب کے لیے ایک جیسا</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d ستارہ</item>
+        <item quantity="other">%1$d ستارے</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">%1$d لیول بعد صندوق</item>
+        <item quantity="other">%1$d لیول بعد صندوق</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">لگاتار %1$d دن</item>
+        <item quantity="other">لگاتار %1$d دن</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">کنول کا تالاب</string>
+    <string name="stage_1">سرکنڈوں کا دریا</string>
+    <string name="stage_2">کشتیوں کی جھیل</string>
+    <string name="stage_3">بگلوں کا جوہڑ</string>
+    <string name="stage_4">مینگروو ڈیلٹا</string>
+    <string name="stage_5">بڑا دریا</string>
+
+    <!-- Partie -->
+    <string name="game_level">لیول %1$d</string>
+    <string name="game_daily">آج کا تالاب</string>
+    <string name="game_hard">مشکل لیول</string>
+    <string name="game_beyond">دریا کے پار</string>
+    <string name="game_pause">وقفہ</string>
+    <string name="game_done_short">جزیرے تیار</string>
+    <string name="game_done">%2$d میں سے %1$d جزیرے تیار</string>
+    <plurals name="island_label">
+        <item quantity="one">جزیرہ %1$d، %2$d پل چاہیے، %3$d ہیں</item>
+        <item quantity="other">جزیرہ %1$d، %2$d پل چاہییں، %3$d ہیں</item>
+    </plurals>
+    <string name="island_done">مکمل</string>
+    <string name="island_over">بہت زیادہ پل</string>
+    <string name="island_open">نامکمل</string>
+    <plurals name="link_label">
+        <item quantity="one">جزیرہ %1$d اور جزیرہ %2$d کے درمیان راستہ: %3$d پل</item>
+        <item quantity="other">جزیرہ %1$d اور جزیرہ %2$d کے درمیان راستہ: %3$d پل</item>
+    </plurals>
+    <string name="link_action">پل لگائیں یا ہٹائیں</string>
+    <string name="tool_undo">واپس لیں</string>
+    <string name="tool_hint">اشارہ</string>
+    <string name="tool_restart">دوبارہ کھیلیں</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">ایک جزیرے سے دوسرے تک انگلی کھینچیں: ایک پل بن جاتا ہے۔</string>
+    <string name="lesson_double">وہی حرکت دوبارہ کریں: پل دہرا ہو جاتا ہے۔</string>
+    <string name="lesson_count">عدد بتاتا ہے کہ جزیرے کو کتنے پل چھوتے ہیں، نہ زیادہ نہ کم۔</string>
+    <string name="lesson_crossing">دو پل کبھی ایک دوسرے کو نہیں کاٹتے۔ یہاں کون سا لگے گا؟</string>
+    <string name="hint_only_way">%1$d والے اس جزیرے کا صرف ایک ممکنہ پڑوسی بچا ہے: اس کے پل اُدھر ہی جاتے ہیں۔</string>
+    <plurals name="hint_all_needed">
+        <item quantity="one">%1$d والے اس جزیرے کا صرف %2$d پڑوسی ہے: اسے تمام ممکنہ پل چاہییں۔</item>
+        <item quantity="other">%1$d والے اس جزیرے کے صرف %2$d پڑوسی ہیں: اسے تمام ممکنہ پل چاہییں۔</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="one">%1$d والے اس جزیرے کا صرف %2$d پڑوسی ہے: باقی جگہ زیادہ سے زیادہ ہوں تب بھی ایک پل یہاں لگے گا۔</item>
+        <item quantity="other">%1$d والے اس جزیرے کے صرف %2$d پڑوسی ہیں: باقی جگہ زیادہ سے زیادہ ہوں تب بھی ایک پل یہاں لگے گا۔</item>
+    </plurals>
+    <string name="hint_chain">لمبا استدلال: یہ پل واحد حل کا حصہ ہے۔ سوچیں کیوں!</string>
+    <string name="hint_over">%1$d والے اس جزیرے پر بہت زیادہ پل ہیں: یہاں سے ایک ہٹائیں۔</string>
+    <string name="hint_wrong">یہ پل بند گلی میں لے جاتا ہے: اسے ہٹائیں۔</string>
+    <string name="hint_none">کوئی پکا مشورہ نہیں: کم پڑوسیوں والے جزیروں کو دیکھیں۔</string>
+    <string name="fault_over">اس جزیرے کو %1$d پل چاہییں، ایک بھی زیادہ نہیں۔</string>
+    <string name="fault_cut">یہ جزیرے مکمل ہیں مگر باقی سے کٹے ہوئے ہیں: سب کچھ جڑا ہونا چاہیے۔</string>
+    <string name="blocked_crossing">منع ہے: دو پل کبھی ایک دوسرے کو نہیں کاٹتے۔</string>
+    <string name="upcoming">لیول %1$d: %2$s</string>
+    <string name="feature_big_pond">بڑے تالاب</string>
+    <string name="feature_hungry">بھوکے جزیرے، 8 پلوں تک</string>
+    <string name="feature_deep_water">گہرا پانی، کڑی در کڑی استدلال سے</string>
+
+    <!-- Pause -->
+    <string name="pause_title">وقفہ</string>
+    <string name="pause_saved">آپ کا کام محفوظ ہے، پل بہ پل۔</string>
+    <string name="pause_resume">جاری رکھیں</string>
+    <string name="pause_restart">نئے سرے سے شروع کریں</string>
+    <string name="pause_home">ہوم</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">پل بن گیا!</string>
+    <string name="win_title_1">سب جڑ گیا!</string>
+    <string name="win_title_2">زبردست کام!</string>
+    <string name="win_title_3">کوسی کو فخر ہے!</string>
+    <string name="win_title_4">دریا قابو میں!</string>
+    <string name="win_title_5">اود بلاؤ جیسا کام!</string>
+    <string name="win_title_6">مضبوطی سے کھڑا ہے!</string>
+    <string name="win_title_7">راستہ کھل گیا!</string>
+    <string name="win_perfect">%1$d پل بغیر اشارے اور بغیر واپسی کے: پہلی ہی کوشش میں!</string>
+    <string name="win_no_hint">%1$d پل بغیر ایک بھی اشارے کے۔</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d پل لگائے، %1$d اشارے کے ساتھ۔</item>
+        <item quantity="other">%2$d پل لگائے، %1$d اشاروں کے ساتھ۔</item>
+    </plurals>
+    <string name="win_chest_open">صندوق کھل گیا! مہر “%1$s” آپ کی کاپی میں شامل ہو گئی۔</string>
+    <string name="win_unlock">اگلے لیول میں: %1$s۔</string>
+    <string name="win_continue">آگے بڑھیں</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_music">موسیقی</string>
+    <string name="settings_sfx">صوتی اثرات</string>
+    <string name="settings_haptics">ارتعاش</string>
+    <string name="how_title">کیسے کھیلیں</string>
+    <string name="how_1">ایک جزیرے سے اس کے پڑوسی تک سیدھی لکیر میں انگلی کھینچیں: ایک پل بنتا ہے۔ دوبارہ کریں: دہرا ہو جاتا ہے۔ تیسری بار: غائب ہو جاتا ہے۔</string>
+    <string name="how_2">ہر جزیرے کا عدد بتاتا ہے کہ اسے کتنے پل چھونے چاہییں، نہ زیادہ نہ کم۔</string>
+    <string name="how_3">دو پل کبھی ایک دوسرے کو نہیں کاٹتے، اور آخر میں تمام جزیرے جڑے ہونے چاہییں۔</string>
+    <string name="how_4">واپس لینا، اشارہ اور نئے سرے سے شروع کرنا مفت اور لامحدود ہیں۔ اشارہ اپنا استدلال سمجھاتا ہے۔</string>
+    <string name="settings_fair">یہاں نہ اشتہار، نہ خریداری، نہ زندگیاں، نہ انتظار، نہ اکاؤنٹ۔ سب کچھ آف لائن چلتا ہے۔</string>
+    <string name="settings_reset">میری پیش رفت مٹائیں</string>
+    <string name="settings_reset_confirm">سب مٹانے کے لیے دوبارہ چھوئیں</string>
+    <string name="settings_version">ورژن %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">اود بلاؤ کی کاپی</string>
+    <string name="album_progress">%1$d / %2$d لیول</string>
+    <string name="album_locked">لیول %1$d پر کھلے گا</string>
+    <string name="album_stamp_done">مہر مل گئی</string>
+    <string name="album_stamp_todo">مہر جیتنی ہے</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">بہترین سلسلہ: %1$d دن</item>
+        <item quantity="other">بہترین سلسلہ: %1$d دن</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">اور دریا کے پار %1$d لیول جیتا۔</item>
+        <item quantity="other">اور دریا کے پار %1$d لیول جیتے۔</item>
+    </plurals>
+    <string name="settings_language">زبان</string>
+    <string name="language_device">فون کی زبان</string>
+</resources>

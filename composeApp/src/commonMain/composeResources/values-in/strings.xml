@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Kembali</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_daily_locked">Kolam harian mulai level %1$d</string>
+    <string name="home_daily_done">Kolam harian selesai</string>
+    <string name="home_daily_pitch">Satu kolam setiap hari, sama untuk semua</string>
+    <plurals name="stars">
+        <item quantity="other">%1$d bintang</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="other">Peti dalam %1$d level</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="other">%1$d hari berturut-turut</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">Kolam Teratai</string>
+    <string name="stage_1">Sungai Alang-Alang</string>
+    <string name="stage_2">Danau Perahu</string>
+    <string name="stage_3">Rawa Bangau</string>
+    <string name="stage_4">Delta Bakau</string>
+    <string name="stage_5">Sungai Besar</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Kolam harian</string>
+    <string name="game_hard">Level sulit</string>
+    <string name="game_beyond">Di seberang sungai</string>
+    <string name="game_pause">Jeda</string>
+    <string name="game_done_short">pulau siap</string>
+    <string name="game_done">%1$d dari %2$d pulau siap</string>
+    <plurals name="island_label">
+        <item quantity="other">Pulau %1$d, butuh %2$d jembatan, punya %3$d</item>
+    </plurals>
+    <string name="island_done">lengkap</string>
+    <string name="island_over">terlalu banyak jembatan</string>
+    <string name="island_open">belum lengkap</string>
+    <plurals name="link_label">
+        <item quantity="other">Jalur antara pulau %1$d dan pulau %2$d: %3$d jembatan</item>
+    </plurals>
+    <string name="link_action">Pasang atau lepas jembatan</string>
+    <string name="tool_undo">Urungkan</string>
+    <string name="tool_hint">Petunjuk</string>
+    <string name="tool_restart">Main lagi</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Geser jarimu dari satu pulau ke pulau lain: jembatan terpasang.</string>
+    <string name="lesson_double">Ulangi gerakan yang sama: jembatannya jadi ganda.</string>
+    <string name="lesson_count">Angka menunjukkan berapa jembatan yang menyentuh pulau, tidak lebih, tidak kurang.</string>
+    <string name="lesson_crossing">Dua jembatan tidak pernah bersilangan. Mana yang dipasang di sini?</string>
+    <string name="hint_only_way">Pulau %1$d ini hanya punya satu tetangga yang mungkin: jembatannya ke arah sana.</string>
+    <plurals name="hint_all_needed">
+        <item quantity="other">Pulau %1$d ini hanya punya %2$d tetangga: semua jembatan yang mungkin diperlukan.</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="other">Pulau %1$d ini hanya punya %2$d tetangga: meski yang lain penuh, satu jembatan lewat sini.</item>
+    </plurals>
+    <string name="hint_chain">Deduksi lebih panjang: jembatan ini bagian dari satu-satunya solusi. Cari tahu kenapa!</string>
+    <string name="hint_over">Pulau %1$d ini punya terlalu banyak jembatan: lepas satu di sini.</string>
+    <string name="hint_wrong">Jembatan ini menuju jalan buntu: lepaskan.</string>
+    <string name="hint_none">Tidak ada saran yang pasti: lihat pulau yang tetangganya sedikit.</string>
+    <string name="fault_over">Pulau ini butuh %1$d jembatan, tidak lebih.</string>
+    <string name="fault_cut">Pulau-pulau ini sudah lengkap tapi terpisah dari yang lain: semua harus terhubung.</string>
+    <string name="blocked_crossing">Tidak boleh: dua jembatan tidak pernah bersilangan.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_pond">kolam yang lebih besar</string>
+    <string name="feature_hungry">pulau rakus, hingga 8 jembatan</string>
+    <string name="feature_deep_water">air dalam, dengan deduksi berantai</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Jeda</string>
+    <string name="pause_saved">Proyekmu tersimpan, jembatan demi jembatan.</string>
+    <string name="pause_resume">Lanjutkan</string>
+    <string name="pause_restart">Mulai ulang</string>
+    <string name="pause_home">Beranda</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Jembatan jadi!</string>
+    <string name="win_title_1">Semua terhubung!</string>
+    <string name="win_title_2">Kerja bagus!</string>
+    <string name="win_title_3">Kossi bangga!</string>
+    <string name="win_title_4">Sungai ditaklukkan!</string>
+    <string name="win_title_5">Kerja berang-berang!</string>
+    <string name="win_title_6">Kokoh berdiri!</string>
+    <string name="win_title_7">Jalan terbuka!</string>
+    <string name="win_perfect">%1$d jembatan dipasang tanpa petunjuk dan tanpa urungkan: sekali coba!</string>
+    <string name="win_no_hint">%1$d jembatan dipasang tanpa satu petunjuk pun.</string>
+    <plurals name="win_with_hints">
+        <item quantity="other">%2$d jembatan dipasang, dengan %1$d petunjuk.</item>
+    </plurals>
+    <string name="win_chest_open">Peti terbuka! Cap “%1$s” masuk ke buku catatanmu.</string>
+    <string name="win_unlock">Di level berikutnya: %1$s.</string>
+    <string name="win_continue">Lanjut</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Pengaturan</string>
+    <string name="settings_music">Musik</string>
+    <string name="settings_sfx">Efek suara</string>
+    <string name="settings_haptics">Getaran</string>
+    <string name="how_title">Cara bermain</string>
+    <string name="how_1">Geser jarimu dari satu pulau ke tetangganya dalam garis lurus: jembatan terpasang. Ulangi: jadi ganda. Ketiga kalinya: hilang.</string>
+    <string name="how_2">Angka di setiap pulau menunjukkan berapa jembatan yang harus menyentuhnya, tidak lebih, tidak kurang.</string>
+    <string name="how_3">Dua jembatan tidak pernah bersilangan, dan pada akhirnya semua pulau harus terhubung.</string>
+    <string name="how_4">Urungkan, petunjuk, dan mulai ulang gratis tanpa batas. Petunjuk menjelaskan alasannya.</string>
+    <string name="settings_fair">Di sini tidak ada iklan, pembelian, nyawa, menunggu, atau akun. Semuanya bisa dimainkan offline.</string>
+    <string name="settings_reset">Hapus progresku</string>
+    <string name="settings_reset_confirm">Ketuk sekali lagi untuk menghapus semuanya</string>
+    <string name="settings_version">Versi %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Buku catatan berang-berang</string>
+    <string name="album_progress">%1$d / %2$d level</string>
+    <string name="album_locked">Terbuka di level %1$d</string>
+    <string name="album_stamp_done">Cap didapat</string>
+    <string name="album_stamp_todo">Cap belum didapat</string>
+    <plurals name="album_best_streak">
+        <item quantity="other">rekor beruntun: %1$d hari</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="other">Dan %1$d level dimenangkan di seberang sungai.</item>
+    </plurals>
+    <string name="settings_language">Bahasa</string>
+    <string name="language_device">Bahasa ponsel</string>
+</resources>

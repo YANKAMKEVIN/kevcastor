@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Назад</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_daily_locked">Пруд дня — с уровня %1$d</string>
+    <string name="home_daily_done">Пруд дня пройден</string>
+    <string name="home_daily_pitch">Один пруд в день, один для всех</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d звезда</item>
+        <item quantity="few">%1$d звезды</item>
+        <item quantity="many">%1$d звёзд</item>
+        <item quantity="other">%1$d звезды</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Сундук через %1$d уровень</item>
+        <item quantity="few">Сундук через %1$d уровня</item>
+        <item quantity="many">Сундук через %1$d уровней</item>
+        <item quantity="other">Сундук через %1$d уровня</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d день подряд</item>
+        <item quantity="few">%1$d дня подряд</item>
+        <item quantity="many">%1$d дней подряд</item>
+        <item quantity="other">%1$d дня подряд</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">Пруд кувшинок</string>
+    <string name="stage_1">Камышовая река</string>
+    <string name="stage_2">Озеро пирог</string>
+    <string name="stage_3">Цаплина заводь</string>
+    <string name="stage_4">Мангровая дельта</string>
+    <string name="stage_5">Великая река</string>
+
+    <!-- Partie -->
+    <string name="game_level">Уровень %1$d</string>
+    <string name="game_daily">Пруд дня</string>
+    <string name="game_hard">Сложный уровень</string>
+    <string name="game_beyond">За рекой</string>
+    <string name="game_pause">Пауза</string>
+    <string name="game_done_short">островов готово</string>
+    <string name="game_done">Готово островов: %1$d из %2$d</string>
+    <plurals name="island_label">
+        <item quantity="one">Остров %1$d, нужен %2$d мост, есть %3$d</item>
+        <item quantity="few">Остров %1$d, нужно %2$d моста, есть %3$d</item>
+        <item quantity="many">Остров %1$d, нужно %2$d мостов, есть %3$d</item>
+        <item quantity="other">Остров %1$d, нужно %2$d моста, есть %3$d</item>
+    </plurals>
+    <string name="island_done">готов</string>
+    <string name="island_over">слишком много мостов</string>
+    <string name="island_open">не закончен</string>
+    <plurals name="link_label">
+        <item quantity="one">Переправа между островом %1$d и островом %2$d: %3$d мост</item>
+        <item quantity="few">Переправа между островом %1$d и островом %2$d: %3$d моста</item>
+        <item quantity="many">Переправа между островом %1$d и островом %2$d: %3$d мостов</item>
+        <item quantity="other">Переправа между островом %1$d и островом %2$d: %3$d моста</item>
+    </plurals>
+    <string name="link_action">Поставить или убрать мост</string>
+    <string name="tool_undo">Отменить</string>
+    <string name="tool_hint">Подсказка</string>
+    <string name="tool_restart">Заново</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Проведи пальцем от одного острова к другому — появится мост.</string>
+    <string name="lesson_double">Повтори тот же жест — мост станет двойным.</string>
+    <string name="lesson_count">Число показывает, сколько мостов касается острова, ни больше ни меньше.</string>
+    <string name="lesson_crossing">Мосты никогда не пересекаются. Какой поставить здесь?</string>
+    <string name="hint_only_way">У этого острова с числом %1$d остался только один возможный сосед: мосты идут туда.</string>
+    <plurals name="hint_all_needed">
+        <item quantity="one">У этого острова с числом %1$d всего %2$d сосед: ему нужны все возможные мосты.</item>
+        <item quantity="few">У этого острова с числом %1$d всего %2$d соседа: ему нужны все возможные мосты.</item>
+        <item quantity="many">У этого острова с числом %1$d всего %2$d соседей: ему нужны все возможные мосты.</item>
+        <item quantity="other">У этого острова с числом %1$d всего %2$d соседа: ему нужны все возможные мосты.</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="one">У этого острова с числом %1$d всего %2$d сосед: даже если остальные заполнены до предела, здесь будет мост.</item>
+        <item quantity="few">У этого острова с числом %1$d всего %2$d соседа: даже если остальные заполнены до предела, здесь будет мост.</item>
+        <item quantity="many">У этого острова с числом %1$d всего %2$d соседей: даже если остальные заполнены до предела, здесь будет мост.</item>
+        <item quantity="other">У этого острова с числом %1$d всего %2$d соседа: даже если остальные заполнены до предела, здесь будет мост.</item>
+    </plurals>
+    <string name="hint_chain">Длинная цепочка рассуждений: этот мост входит в единственное решение. Пойми почему!</string>
+    <string name="hint_over">У этого острова с числом %1$d слишком много мостов: убери один здесь.</string>
+    <string name="hint_wrong">Этот мост ведёт в тупик: убери его.</string>
+    <string name="hint_none">Ничего надёжного не подсказать: посмотри на острова с малым числом соседей.</string>
+    <string name="fault_over">Этому острову нужно мостов: %1$d — и ни одним больше.</string>
+    <string name="fault_cut">Эти острова готовы, но отрезаны от остальных: всё должно быть связано.</string>
+    <string name="blocked_crossing">Нельзя: мосты никогда не пересекаются.</string>
+    <string name="upcoming">Уровень %1$d: %2$s</string>
+    <string name="feature_big_pond">пруды побольше</string>
+    <string name="feature_hungry">прожорливые острова, до 8 мостов</string>
+    <string name="feature_deep_water">глубокие воды, где выводы идут цепочкой</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Пауза</string>
+    <string name="pause_saved">Твоя стройка сохранена, мост за мостом.</string>
+    <string name="pause_resume">Продолжить</string>
+    <string name="pause_restart">Начать заново</string>
+    <string name="pause_home">Главная</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Мост построен!</string>
+    <string name="win_title_1">Всё связано!</string>
+    <string name="win_title_2">Отличная стройка!</string>
+    <string name="win_title_3">Косси гордится!</string>
+    <string name="win_title_4">Река покорена!</string>
+    <string name="win_title_5">Бобровая работа!</string>
+    <string name="win_title_6">Держится крепко!</string>
+    <string name="win_title_7">Путь открыт!</string>
+    <string name="win_perfect">Мостов поставлено: %1$d — без подсказок и отмен, с первой попытки!</string>
+    <string name="win_no_hint">Мостов поставлено: %1$d — без единой подсказки.</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">Мостов поставлено: %2$d, подсказок: %1$d.</item>
+        <item quantity="few">Мостов поставлено: %2$d, подсказок: %1$d.</item>
+        <item quantity="many">Мостов поставлено: %2$d, подсказок: %1$d.</item>
+        <item quantity="other">Мостов поставлено: %2$d, подсказок: %1$d.</item>
+    </plurals>
+    <string name="win_chest_open">Сундук открыт! Штамп «%1$s» попадает в твой блокнот.</string>
+    <string name="win_unlock">На следующем уровне: %1$s.</string>
+    <string name="win_continue">Дальше</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_music">Музыка</string>
+    <string name="settings_sfx">Звуки</string>
+    <string name="settings_haptics">Вибрация</string>
+    <string name="how_title">Как играть</string>
+    <string name="how_1">Проведи пальцем от острова к соседу по прямой — появится мост. Ещё раз — он станет двойным. В третий раз — исчезнет.</string>
+    <string name="how_2">Число на каждом острове показывает, сколько мостов должно его касаться, ни больше ни меньше.</string>
+    <string name="how_3">Мосты никогда не пересекаются, а в конце все острова должны быть связаны.</string>
+    <string name="how_4">Отмена, подсказка и перезапуск бесплатны и без ограничений. Подсказка объясняет свои рассуждения.</string>
+    <string name="settings_fair">Здесь нет рекламы, покупок, жизней, ожидания и аккаунта. Всё работает без интернета.</string>
+    <string name="settings_reset">Стереть мой прогресс</string>
+    <string name="settings_reset_confirm">Нажми ещё раз, чтобы всё стереть</string>
+    <string name="settings_version">Версия %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Блокнот бобра</string>
+    <string name="album_progress">%1$d / %2$d уровней</string>
+    <string name="album_locked">Откроется на уровне %1$d</string>
+    <string name="album_stamp_done">Штамп получен</string>
+    <string name="album_stamp_todo">Штамп ещё не получен</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">лучшая серия: %1$d день</item>
+        <item quantity="few">лучшая серия: %1$d дня</item>
+        <item quantity="many">лучшая серия: %1$d дней</item>
+        <item quantity="other">лучшая серия: %1$d дня</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">И ещё %1$d уровень пройден за рекой.</item>
+        <item quantity="few">И ещё %1$d уровня пройдено за рекой.</item>
+        <item quantity="many">И ещё %1$d уровней пройдено за рекой.</item>
+        <item quantity="other">И ещё %1$d уровня пройдено за рекой.</item>
+    </plurals>
+    <string name="settings_language">Язык</string>
+    <string name="language_device">Язык телефона</string>
+</resources>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="back">Back</string>
+
+    <!-- Accueil -->
+    <string name="home_resume">Resume level %1$d</string>
+    <string name="home_daily_locked">Pond of the day from level %1$d</string>
+    <string name="home_daily_done">Pond of the day complete</string>
+    <string name="home_daily_pitch">One pond a day, the same for everyone</string>
+    <plurals name="stars">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
+    <plurals name="chest_in">
+        <item quantity="one">Chest in %1$d level</item>
+        <item quantity="other">Chest in %1$d levels</item>
+    </plurals>
+    <plurals name="streak">
+        <item quantity="one">%1$d day in a row</item>
+        <item quantity="other">%1$d days in a row</item>
+    </plurals>
+
+    <!-- Étangs de la rivière -->
+    <string name="stage_0">Water Lily Pond</string>
+    <string name="stage_1">Reed River</string>
+    <string name="stage_2">Canoe Lake</string>
+    <string name="stage_3">Heron Creek</string>
+    <string name="stage_4">Mangrove Delta</string>
+    <string name="stage_5">Great River</string>
+
+    <!-- Partie -->
+    <string name="game_level">Level %1$d</string>
+    <string name="game_daily">Pond of the day</string>
+    <string name="game_hard">Tough level</string>
+    <string name="game_beyond">Beyond the river</string>
+    <string name="game_pause">Pause</string>
+    <string name="game_done_short">islands ready</string>
+    <string name="game_done">%1$d of %2$d islands ready</string>
+    <plurals name="island_label">
+        <item quantity="one">Island %1$d, wants %2$d bridge, has %3$d</item>
+        <item quantity="other">Island %1$d, wants %2$d bridges, has %3$d</item>
+    </plurals>
+    <string name="island_done">complete</string>
+    <string name="island_over">too many bridges</string>
+    <string name="island_open">to complete</string>
+    <plurals name="link_label">
+        <item quantity="one">Crossing between island %1$d and island %2$d: %3$d bridge</item>
+        <item quantity="other">Crossing between island %1$d and island %2$d: %3$d bridges</item>
+    </plurals>
+    <string name="link_action">Place or remove a bridge</string>
+    <string name="tool_undo">Undo</string>
+    <string name="tool_hint">Hint</string>
+    <string name="tool_restart">Replay</string>
+
+    <!-- Bandeau de conseil -->
+    <string name="lesson_drag">Slide your finger from one island to another: a bridge appears.</string>
+    <string name="lesson_double">Do the same move again: the bridge becomes double.</string>
+    <string name="lesson_count">The number says how many bridges touch the island, no more, no less.</string>
+    <string name="lesson_crossing">Two bridges never cross. Which one goes here?</string>
+    <string name="hint_only_way">This %1$d island has only one possible neighbour left: its bridges go that way.</string>
+    <plurals name="hint_all_needed">
+        <item quantity="one">This %1$d island has only %2$d neighbour: it needs every possible bridge.</item>
+        <item quantity="other">This %1$d island has only %2$d neighbours: it needs every possible bridge.</item>
+    </plurals>
+    <plurals name="hint_at_least">
+        <item quantity="one">This %1$d island has only %2$d neighbour: even at the maximum elsewhere, a bridge goes here.</item>
+        <item quantity="other">This %1$d island has only %2$d neighbours: even at the maximum elsewhere, a bridge goes here.</item>
+    </plurals>
+    <string name="hint_chain">Longer deduction: this bridge is part of the only solution. Work out why!</string>
+    <string name="hint_over">This %1$d island has too many bridges: remove one here.</string>
+    <string name="hint_wrong">This bridge leads to a dead end: remove it.</string>
+    <string name="hint_none">Nothing certain to suggest: look at the islands with few neighbours.</string>
+    <string name="fault_over">This island wants %1$d bridges, not one more.</string>
+    <string name="fault_cut">These islands are complete but cut off from the rest: everything must be connected.</string>
+    <string name="blocked_crossing">Not allowed: two bridges never cross.</string>
+    <string name="upcoming">Level %1$d: %2$s</string>
+    <string name="feature_big_pond">bigger ponds</string>
+    <string name="feature_hungry">hungry islands, up to 8 bridges</string>
+    <string name="feature_deep_water">deep water, solved by chains of deductions</string>
+
+    <!-- Pause -->
+    <string name="pause_title">Pause</string>
+    <string name="pause_saved">Your building site is saved, bridge by bridge.</string>
+    <string name="pause_resume">Resume</string>
+    <string name="pause_restart">Start over</string>
+    <string name="pause_home">Home</string>
+
+    <!-- Victoire -->
+    <string name="win_title_0">Bridge built!</string>
+    <string name="win_title_1">All connected!</string>
+    <string name="win_title_2">Nice work!</string>
+    <string name="win_title_3">Kossi is proud!</string>
+    <string name="win_title_4">River tamed!</string>
+    <string name="win_title_5">Beaver work!</string>
+    <string name="win_title_6">It holds up!</string>
+    <string name="win_title_7">Way open!</string>
+    <string name="win_perfect">%1$d bridges placed with no hint and no undo: first try!</string>
+    <string name="win_no_hint">%1$d bridges placed without a single hint.</string>
+    <plurals name="win_with_hints">
+        <item quantity="one">%2$d bridges placed, with %1$d hint.</item>
+        <item quantity="other">%2$d bridges placed, with %1$d hints.</item>
+    </plurals>
+    <string name="win_chest_open">Chest opened! The “%1$s” stamp joins your notebook.</string>
+    <string name="win_unlock">Next level: %1$s.</string>
+    <string name="win_continue">Continue</string>
+
+    <!-- Réglages -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_music">Music</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_haptics">Vibration</string>
+    <string name="how_title">How to play</string>
+    <string name="how_1">Slide your finger from an island to its neighbour in a straight line: a bridge appears. Do it again: it becomes double. A third time: it disappears.</string>
+    <string name="how_2">The number on each island says how many bridges must touch it, no more, no less.</string>
+    <string name="how_3">Two bridges never cross, and in the end every island must be connected.</string>
+    <string name="how_4">Undo, hints and starting over are free and unlimited. The hint explains its reasoning.</string>
+    <string name="settings_fair">No ads, no purchases, no lives, no waiting, no account. Everything works offline.</string>
+    <string name="settings_reset">Erase my progress</string>
+    <string name="settings_reset_confirm">Tap again to erase everything</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Carnet -->
+    <string name="album_title">Beaver's notebook</string>
+    <string name="album_progress">%1$d / %2$d levels</string>
+    <string name="album_locked">Opens at level %1$d</string>
+    <string name="album_stamp_done">Stamp earned</string>
+    <string name="album_stamp_todo">Stamp to earn</string>
+    <plurals name="album_best_streak">
+        <item quantity="one">best streak: %1$d day</item>
+        <item quantity="other">best streak: %1$d days</item>
+    </plurals>
+    <plurals name="album_beyond">
+        <item quantity="one">And %1$d level won beyond the river.</item>
+        <item quantity="other">And %1$d levels won beyond the river.</item>
+    </plurals>
+    <string name="settings_language">Language</string>
+    <string name="language_device">Phone language</string>
+</resources>
