@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
 
 class AppLanguageTest {
     @Test
-    fun `onze langues, francais compris, codes uniques`() {
+    fun `onze langues francais compris et codes uniques`() {
         assertEquals(11, AppLanguage.entries.size)
         val codes = AppLanguage.entries.map { it.code }
         assertEquals(codes.size, codes.toSet().size)
@@ -16,7 +16,7 @@ class AppLanguageTest {
     }
 
     @Test
-    fun `seuls l'arabe et l'ourdou s'ecrivent de droite a gauche`() {
+    fun `seuls arabe et ourdou s ecrivent de droite a gauche`() {
         assertEquals(setOf(AppLanguage.ARABIC, AppLanguage.URDU), AppLanguage.entries.filter { it.isRtl }.toSet())
         assertTrue(AppLanguage.entries.filter { it.isRtl }.none { it.usesLatinScript })
     }
@@ -35,7 +35,7 @@ class AppLanguageTest {
     }
 
     @Test
-    fun `le choix du joueur passe avant l'appareil, le francais en dernier recours`() {
+    fun `le choix du joueur passe avant l appareil et le francais en dernier recours`() {
         assertEquals(AppLanguage.HINDI, AppLanguage.resolve(AppLanguage.HINDI, "en-US"))
         assertEquals(AppLanguage.ENGLISH, AppLanguage.resolve(null, "en-US"))
         assertEquals(AppLanguage.FRENCH, AppLanguage.resolve(null, "de-DE"))
@@ -43,7 +43,7 @@ class AppLanguageTest {
     }
 
     @Test
-    fun `le choix est garde, efface, et une valeur inconnue est ignoree`() {
+    fun `le choix est garde puis efface et une valeur inconnue est ignoree`() {
         val store = MemoryStore()
         val pref = LanguagePreference(store)
         assertNull(pref.selected.value)
