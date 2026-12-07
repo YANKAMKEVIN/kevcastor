@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">لیول %1$d دوبارہ شروع کریں</string>
+    <string name="home_play">پل بناؤ</string>
     <string name="home_daily_locked">آج کا تالاب لیول %1$d سے</string>
     <string name="home_daily_done">آج کا تالاب مکمل</string>
     <string name="home_daily_pitch">ہر دن ایک تالاب، سب کے لیے ایک جیسا</string>

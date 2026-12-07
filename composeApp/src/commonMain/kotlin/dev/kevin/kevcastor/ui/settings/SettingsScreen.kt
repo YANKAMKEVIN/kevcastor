@@ -86,7 +86,14 @@ fun SettingsScreenContent(
                     Switch(
                         checked = state.haptics,
                         onCheckedChange = null,
-                        colors = SwitchDefaults.colors(checkedTrackColor = CastorColors.Action, checkedThumbColor = CastorColors.White),
+                        colors =
+                            SwitchDefaults.colors(
+                                checkedTrackColor = CastorColors.Bark,
+                                checkedThumbColor = CastorColors.Log,
+                                uncheckedTrackColor = CastorColors.LogDeep,
+                                uncheckedThumbColor = CastorColors.Bark,
+                                uncheckedBorderColor = CastorColors.Bark,
+                            ),
                     )
                 }
             }
@@ -96,7 +103,7 @@ fun SettingsScreenContent(
                     style = CastorTheme.type.heading,
                     modifier = Modifier.semantics { heading() },
                 )
-                LanguageChoices(stringResource(Res.string.language_device), CastorTheme.type.bodyStrong, CastorColors.Action)
+                LanguageChoices(stringResource(Res.string.language_device), CastorTheme.type.bodyStrong, CastorColors.Bark)
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.how_title), style = CastorTheme.type.heading, modifier = Modifier.semantics { heading() })
@@ -106,18 +113,18 @@ fun SettingsScreenContent(
             }
             Panel(Modifier.fillMaxWidth()) {
                 Text(stringResource(Res.string.settings_fair), style = CastorTheme.type.body)
+                Text(
+                    stringResource(Res.string.settings_version, state.version),
+                    style = CastorTheme.type.caption,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
             AppButton(
                 stringResource(if (state.isResetArmed) Res.string.settings_reset_confirm else Res.string.settings_reset),
                 { onEvent(SettingsEvent.ResetClicked) },
                 Modifier.fillMaxWidth().testTag("effacer"),
                 small = true,
-            )
-            Text(
-                stringResource(Res.string.settings_version, state.version),
-                style = CastorTheme.type.caption,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
             )
         }
     }
@@ -136,9 +143,9 @@ private fun Volume(
         onValueChange = onChange,
         colors =
             SliderDefaults.colors(
-                thumbColor = CastorColors.Action,
-                activeTrackColor = CastorColors.Action,
-                inactiveTrackColor = CastorColors.SandLine,
+                thumbColor = CastorColors.Bark,
+                activeTrackColor = CastorColors.Bark,
+                inactiveTrackColor = CastorColors.LogDeep,
             ),
         modifier = Modifier.fillMaxWidth().testTag(tag).semantics { contentDescription = label },
     )

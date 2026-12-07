@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Resume level %1$d</string>
+    <string name="home_play">Build the bridge</string>
     <string name="home_daily_locked">Pond of the day from level %1$d</string>
     <string name="home_daily_done">Pond of the day complete</string>
     <string name="home_daily_pitch">One pond a day, the same for everyone</string>

@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">继续第 %1$d 关</string>
+    <string name="home_play">架桥</string>
     <string name="home_daily_locked">第 %1$d 关起开放每日池塘</string>
     <string name="home_daily_done">今日池塘已完成</string>
     <string name="home_daily_pitch">每天一个池塘，人人相同</string>

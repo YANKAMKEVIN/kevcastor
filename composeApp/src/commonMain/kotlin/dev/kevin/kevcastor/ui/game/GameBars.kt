@@ -6,7 +6,6 @@ import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,8 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -23,9 +20,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -51,7 +47,10 @@ import dev.kevin.kevcastor.resources.tool_undo
 import dev.kevin.kevcastor.ui.components.CastorIcons
 import dev.kevin.kevcastor.ui.components.LocalAnimated
 import dev.kevin.kevcastor.ui.components.RoundIconButton
-import dev.kevin.kevcastor.ui.components.pulse
+import dev.kevin.kevcastor.ui.components.Wood
+import dev.kevin.kevcastor.ui.components.drawBeam
+import dev.kevin.kevcastor.ui.components.drawDeck
+import dev.kevin.kevcastor.ui.components.plank
 import dev.kevin.kevcastor.ui.text.stageName
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.CastorTheme
@@ -59,7 +58,10 @@ import dev.kevin.kevcastor.ui.theme.Dimens
 import dev.kevin.kevcastor.ui.theme.Spacing
 import org.jetbrains.compose.resources.stringResource
 
-/** Barre du haut : pause à gauche, niveau au centre, îles prêtes à droite (le compteur défile et sautille). */
+/**
+ * Barre du haut, une poutre de bois en travers : la pause en rondin coupé à gauche, le niveau gravé au
+ * centre, à droite les îles prêtes gravées sur une planchette clouée (le compteur défile et sautille).
+ */
 @Composable
 fun GameTopBar(
     state: GameUiState,
@@ -75,7 +77,13 @@ fun GameTopBar(
             bump.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy))
         }
     }
-    Box(Modifier.fillMaxWidth().height(Dimens.topBar).padding(horizontal = Spacing.m)) {
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(Dimens.topBar)
+            .drawBehind { drawBeam() }
+            .padding(horizontal = Spacing.m),
+    ) {
         RoundIconButton(
             CastorIcons.Pause,
             stringResource(Res.string.game_pause),
@@ -115,20 +123,22 @@ fun GameTopBar(
                 .graphicsLayer {
                     scaleX = bump.value
                     scaleY = bump.value
-                }.clip(CircleShape)
-                .background(CastorColors.Paper)
-                .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
+                }.plank(Wood.BARK, seed = state.total, nails = 1)
+                .padding(start = Spacing.l, end = Spacing.l, top = Spacing.xxs, bottom = Spacing.xxs + Dimens.plankThickness)
                 .testTag("compteur")
                 .clearAndSetSemantics { contentDescription = doneLabel },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text("$shown/${state.total}", style = CastorTheme.type.number)
-            Text(stringResource(Res.string.game_done_short), style = CastorTheme.type.caption)
+            Text("$shown/${state.total}", style = CastorTheme.type.number.copy(color = CastorColors.Burnt))
+            Text(stringResource(Res.string.game_done_short), style = CastorTheme.type.caption.copy(color = CastorColors.Burnt))
         }
     }
 }
 
-/** Les trois outils, gratuits et sans limite : annuler, indice, recommencer. */
+/**
+ * Les trois outils, gratuits et sans limite, posés sur le ponton du castor : la branche pour annuler,
+ * le galet pour l'indice, le rondin pour rejouer.
+ */
 @Composable
 fun GameToolBar(
     state: GameUiState,
@@ -136,61 +146,30 @@ fun GameToolBar(
 ) {
     val playing = state.game.status == Status.PLAYING && state.overlay == Overlay.None
     Row(
-        Modifier.fillMaxWidth().height(Dimens.toolBar).padding(horizontal = Spacing.l),
+        Modifier
+            .fillMaxWidth()
+            .height(Dimens.toolBar)
+            .drawBehind { drawDeck(0f, size.height + Dimens.deckOverhang.toPx()) }
+            .padding(horizontal = Spacing.l),
         horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Tool(
+        ToolObject(
+            ToolKind.BRANCH,
             CastorIcons.Undo,
             stringResource(Res.string.tool_undo),
             "annuler",
             enabled = state.canUndo,
             urgent = state.faults.isNotEmpty() && state.canUndo,
         ) { onEvent(GameEvent.UndoClicked) }
-        Tool(CastorIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) { onEvent(GameEvent.HintClicked) }
-        Tool(CastorIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
+        ToolObject(ToolKind.PEBBLE, CastorIcons.Hint, stringResource(Res.string.tool_hint), "indice", enabled = playing) {
+            onEvent(GameEvent.HintClicked)
+        }
+        ToolObject(ToolKind.LOG, CastorIcons.Restart, stringResource(Res.string.tool_restart), "recommencer", enabled = state.canUndo) {
             onEvent(GameEvent.RestartClicked)
         }
     }
 }
 
-/** Un outil : bouton rond et son nom dessous. [urgent] le fait battre en jaune (une règle est enfreinte : annuler aide). */
-@Composable
-private fun Tool(
-    icon: ImageVector,
-    label: String,
-    tag: String,
-    enabled: Boolean,
-    urgent: Boolean = false,
-    onClick: () -> Unit,
-) {
-    val beat by pulse(urgent)
-    Column(
-        Modifier.widthIn(min = Dimens.toolWidth),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Spacing.xxs),
-    ) {
-        RoundIconButton(
-            icon = icon,
-            contentDescription = label,
-            onClick = onClick,
-            enabled = enabled,
-            size = Dimens.toolButton,
-            background = if (urgent) CastorColors.Sun else CastorColors.Paper,
-            modifier =
-                Modifier.testTag(tag).graphicsLayer {
-                    scaleX = 1f + beat * URGENT_GROW
-                    scaleY = 1f + beat * URGENT_GROW
-                },
-        )
-        Text(
-            label,
-            style = CastorTheme.type.label.copy(color = if (enabled) CastorColors.Ink else CastorColors.InkSoft),
-            modifier = Modifier.clearAndSetSemantics {},
-        )
-    }
-}
-
-private const val URGENT_GROW = 0.12f
 private const val COUNTER_MS = 450
 private const val BUMP_FROM = 1.3f

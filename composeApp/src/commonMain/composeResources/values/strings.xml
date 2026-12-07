@@ -5,6 +5,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Reprendre le niveau %1$d</string>
+    <string name="home_play">Bâtir le pont</string>
     <string name="home_daily_locked">Étang du jour dès le niveau %1$d</string>
     <string name="home_daily_done">Étang du jour réussi</string>
     <string name="home_daily_pitch">Un étang par jour, le même pour tous</string>

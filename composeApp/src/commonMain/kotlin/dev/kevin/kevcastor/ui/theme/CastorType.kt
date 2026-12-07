@@ -3,26 +3,29 @@ package dev.kevin.kevcastor.ui.theme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import dev.kevin.kevcastor.resources.Res
-import dev.kevin.kevcastor.resources.fredoka_bold
-import dev.kevin.kevcastor.resources.fredoka_semibold
 import dev.kevin.kevcastor.resources.nunito_bold
 import dev.kevin.kevcastor.resources.nunito_extrabold
 import dev.kevin.kevcastor.resources.nunito_regular
+import dev.kevin.kevcastor.resources.rubik_dirt
 import dev.kevin.kit.ui.i18n.scriptAware
 import org.jetbrains.compose.resources.Font
 
 /**
- * Typographie : Fredoka, ronde et grasse, pour les titres, les boutons et les chiffres ;
- * Nunito pour le texte. Échelle courte : six tailles.
+ * Typographie : Rubik Dirt, une lettre grasse au grain charbonneux, pour tout ce qui est gravé au fer
+ * dans le bois (nom du jeu, titres, verbes des planches) ; Nunito pour le texte et les chiffres du plateau.
+ * Les écritures non latines passent à la police du système ([scriptAware]).
  */
 @Immutable
 data class CastorTypography(
-    /** Titres d'émotion (victoire, échec, logo) : dessinés avec contour et relief. */
+    /** Le nom du jeu sur son enseigne : toujours en français, donc toujours gravé en Rubik Dirt. */
+    val sign: TextStyle,
+    /** Titres d'émotion (victoire). */
     val display: TextStyle,
     val title: TextStyle,
     val heading: TextStyle,
@@ -36,54 +39,39 @@ data class CastorTypography(
 
 @Composable
 fun castorTypography(): CastorTypography {
-    val roundLatin =
-        FontFamily(
-            Font(Res.font.fredoka_semibold, FontWeight.SemiBold),
-            Font(Res.font.fredoka_bold, FontWeight.Bold),
-        )
+    val dirt = FontFamily(Font(Res.font.rubik_dirt, FontWeight.Normal))
     val sansLatin =
         FontFamily(
             Font(Res.font.nunito_regular, FontWeight.Normal),
             Font(Res.font.nunito_bold, FontWeight.Bold),
             Font(Res.font.nunito_extrabold, FontWeight.ExtraBold),
         )
-    val round = scriptAware(roundLatin)
+    val burnt = scriptAware(dirt)
     val sans = scriptAware(sansLatin)
+    // La police du système n'a pas le grain du fer : elle prend du gras pour rester « gravée ».
+    val burntWeight = if (burnt == dirt) FontWeight.Normal else FontWeight.Bold
     return CastorTypography(
-        display =
+        sign = TextStyle(fontFamily = dirt, fontSize = 42.sp, lineHeight = 44.sp, color = CastorColors.Burnt),
+        display = engraved(burnt, burntWeight, 36, 40, CastorColors.Burnt),
+        title = engraved(burnt, burntWeight, 28, 32, CastorColors.Bark),
+        heading = engraved(burnt, burntWeight, 20, 24, CastorColors.Bark),
+        button = TextStyle(fontFamily = burnt, fontWeight = burntWeight, fontSize = 22.sp, lineHeight = 26.sp, color = CastorColors.Burnt),
+        number = TextStyle(fontFamily = sans, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, color = CastorColors.Ink),
+        body =
             TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 40.sp,
-                lineHeight = 44.sp,
-                color = CastorColors.Sun,
+                fontFamily = sans,
+                fontWeight = FontWeight.Normal,
+                fontSize = 16.sp,
+                lineHeight = 22.sp,
+                color = CastorColors.Bark,
             ),
-        title =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.Bold,
-                fontSize = 28.sp,
-                lineHeight = 32.sp,
-                color = CastorColors.Ink,
-            ),
-        heading =
-            TextStyle(
-                fontFamily = round,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 20.sp,
-                lineHeight = 24.sp,
-                color = CastorColors.Ink,
-            ),
-        button = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 22.sp, color = CastorColors.White),
-        number = TextStyle(fontFamily = round, fontWeight = FontWeight.Bold, fontSize = 20.sp, color = CastorColors.Ink),
-        body = TextStyle(fontFamily = sans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 22.sp, color = CastorColors.Ink),
         bodyStrong =
             TextStyle(
                 fontFamily = sans,
                 fontWeight = FontWeight.ExtraBold,
                 fontSize = 16.sp,
                 lineHeight = 22.sp,
-                color = CastorColors.Ink,
+                color = CastorColors.Bark,
             ),
         label =
             TextStyle(
@@ -91,7 +79,7 @@ fun castorTypography(): CastorTypography {
                 fontWeight = FontWeight.Bold,
                 fontSize = 13.sp,
                 lineHeight = 16.sp,
-                color = CastorColors.InkSoft,
+                color = CastorColors.Bark,
             ),
         caption =
             TextStyle(
@@ -99,9 +87,18 @@ fun castorTypography(): CastorTypography {
                 fontWeight = FontWeight.Normal,
                 fontSize = 12.sp,
                 lineHeight = 15.sp,
-                color = CastorColors.InkSoft,
+                color = CastorColors.Bark,
             ),
     )
 }
+
+/** Un style gravé au fer : taille et interligne en sp. */
+private fun engraved(
+    family: FontFamily,
+    weight: FontWeight,
+    size: Int,
+    line: Int,
+    color: Color,
+) = TextStyle(fontFamily = family, fontWeight = weight, fontSize = size.sp, lineHeight = line.sp, color = color)
 
 val LocalCastorTypography = staticCompositionLocalOf<CastorTypography> { error("CastorTheme absent") }

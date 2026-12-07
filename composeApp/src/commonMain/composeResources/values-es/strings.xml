@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Continuar el nivel %1$d</string>
+    <string name="home_play">Construir el puente</string>
     <string name="home_daily_locked">Estanque del día desde el nivel %1$d</string>
     <string name="home_daily_done">Estanque del día superado</string>
     <string name="home_daily_pitch">Un estanque al día, el mismo para todos</string>

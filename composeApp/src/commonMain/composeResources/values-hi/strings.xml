@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">स्तर %1$d फिर से शुरू करें</string>
+    <string name="home_play">पुल बनाओ</string>
     <string name="home_daily_locked">आज का तालाब स्तर %1$d से</string>
     <string name="home_daily_done">आज का तालाब पूरा हुआ</string>
     <string name="home_daily_pitch">हर दिन एक तालाब, सबके लिए एक जैसा</string>

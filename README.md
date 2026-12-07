@@ -26,6 +26,25 @@ Contenu : 60 niveaux en 6 étangs (les 4 premiers apprennent les règles par l'a
 des niveaux sans fin ensuite, un coffre toutes les 10 victoires, des nouveautés annoncées à l'avance
 (étangs plus grands, îles gourmandes, eaux profondes), et un étang du jour qui fait grandir une série.
 
+## L'identité : rondins et pyrogravure
+
+L'interface est fabriquée avec le chantier du castor. L'accueil est la rivière : l'enseigne du jeu,
+une planche écorcée clouée sur deux pieux, porte le nom gravé au fer ; Kossi travaille à côté de son
+barrage de rondins, qui gagne un pieu par niveau gagné jusqu'au prochain coffre. En bas, un ponton de
+planches flotte sur l'eau, et la planche du verbe y est clouée.
+
+- **Matière** : planches de bois (#7A4A21), bois clair écorcé (#E9D3A8) où l'on grave, eau de la
+  rivière (#3F8FA8), lettres brûlées (#2C2A22) ; panneaux de planches jointes et clouées, poutre en haut
+  des écrans, ponton sous les outils.
+- **Lettrage** : Rubik Dirt (OFL, `composeResources/files/licences/OFL-RubikDirt.txt`) pour tout ce qui
+  est gravé ; Nunito pour le texte. Les écritures non latines passent à la police du système.
+- **Boutons** : planches clouées (claire pour l'action, foncée pour le reste), rondins coupés pour les
+  boutons à icône ; en partie, les outils sont des objets du castor : une branche pour annuler, un
+  galet pour l'indice, un rondin pour rejouer.
+- **Verbe** : « Bâtir le pont », traduit dans les 12 langues.
+- **Mouvement** : à l'ouverture, l'eau clapote sous le ponton et les planches tanguent, puis tout se
+  pose en 2,6 s ; rien n'est redessiné au repos, et rien ne bouge quand les animations sont coupées.
+
 ## Architecture
 
 Kotlin Multiplatform et Compose Multiplatform : une seule base de code pour Android et iOS.
@@ -73,5 +92,5 @@ clé de debug.
 
 ## Crédits
 
-Polices Fredoka et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
+Polices Rubik Dirt et Nunito (SIL Open Font License). Sons, musique, icône et illustrations créés pour
 le jeu, par synthèse et dessin en code.
