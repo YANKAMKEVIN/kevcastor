@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">লেভেল %1$d আবার শুরু করুন</string>
+    <string name="home_play">সেতু বানাও</string>
     <string name="home_daily_locked">লেভেল %1$d থেকে আজকের পুকুর</string>
     <string name="home_daily_done">আজকের পুকুর শেষ</string>
     <string name="home_daily_pitch">প্রতিদিন একটি পুকুর, সবার জন্য একই</string>

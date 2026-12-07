@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Retomar o nível %1$d</string>
+    <string name="home_play">Construir a ponte</string>
     <string name="home_daily_locked">Lagoa do dia a partir do nível %1$d</string>
     <string name="home_daily_done">Lagoa do dia concluída</string>
     <string name="home_daily_pitch">Uma lagoa por dia, a mesma para todos</string>

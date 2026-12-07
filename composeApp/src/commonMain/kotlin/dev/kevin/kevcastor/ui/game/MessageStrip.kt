@@ -1,7 +1,5 @@
 package dev.kevin.kevcastor.ui.game
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -9,13 +7,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -42,6 +41,8 @@ import dev.kevin.kevcastor.resources.hint_over
 import dev.kevin.kevcastor.resources.hint_wrong
 import dev.kevin.kevcastor.resources.upcoming
 import dev.kevin.kevcastor.ui.components.CastorIcons
+import dev.kevin.kevcastor.ui.components.Wood
+import dev.kevin.kevcastor.ui.components.plank
 import dev.kevin.kevcastor.ui.text.label
 import dev.kevin.kevcastor.ui.text.text
 import dev.kevin.kevcastor.ui.theme.CastorColors
@@ -51,13 +52,14 @@ import dev.kevin.kevcastor.ui.theme.Spacing
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
+/** Le ton d'une consigne : la marque au fer rouge au bout de l'écriteau, et la couleur de son icône. */
 private enum class Tone(
-    val background: Color,
-    val border: Color,
+    val mark: Color,
+    val icon: Color,
 ) {
-    INFO(CastorColors.Paper, CastorColors.SandLine),
-    ADVICE(CastorColors.Paper, CastorColors.Sun),
-    WARNING(CastorColors.Paper, CastorColors.Danger),
+    INFO(Color.Transparent, CastorColors.Burnt),
+    ADVICE(CastorColors.RiverDeep, CastorColors.Burnt),
+    WARNING(CastorColors.Danger, CastorColors.Danger),
 }
 
 private class Message(
@@ -67,8 +69,10 @@ private class Message(
 )
 
 /**
- * Bandeau de conseil, de hauteur fixe : une seule phrase à la fois, la plus utile sur le moment
- * (pourquoi c'est refusé, l'indice demandé, la règle enfreinte, la leçon du niveau, la nouveauté qui approche).
+ * L'écriteau des consignes, de hauteur fixe : une planchette écorcée clouée, où une seule phrase est
+ * gravée à la fois, la plus utile sur le moment (pourquoi c'est refusé, l'indice demandé, la règle
+ * enfreinte, la leçon du niveau, la nouveauté qui approche). Un trait de couleur, bleu ou rouge, marque
+ * un conseil ou un refus ; l'icône le dit aussi.
  */
 @Composable
 fun MessageStrip(
@@ -81,21 +85,33 @@ fun MessageStrip(
         contentAlignment = Alignment.Center,
     ) {
         if (message != null) {
+            val tone = message.tone
             Row(
                 Modifier
-                    .clip(RoundedCornerShape(Dimens.cardRadius))
-                    .background(message.tone.background)
-                    .border(Dimens.border, message.tone.border, RoundedCornerShape(Dimens.cardRadius))
-                    .padding(horizontal = Spacing.m, vertical = Spacing.xxs)
-                    .testTag("conseil")
+                    .plank(Wood.BARK, seed = message.text.length, nails = 1)
+                    .drawBehind {
+                        val mark = Dimens.markWidth.toPx()
+                        drawRect(tone.mark, Offset(Dimens.markInset.toPx(), size.height * MARK_FROM), Size(mark, size.height * MARK_SPAN))
+                    }.padding(
+                        start = Spacing.xl + Spacing.s,
+                        end = Spacing.l + Spacing.xs,
+                        top = Spacing.xxs,
+                        bottom =
+                            Spacing.xxs + Dimens.plankThickness,
+                    ).testTag("conseil")
                     .semantics { liveRegion = LiveRegionMode.Polite },
                 horizontalArrangement = Arrangement.spacedBy(Spacing.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (message.icon != null) {
-                    Icon(message.icon, contentDescription = null, tint = CastorColors.Ink, modifier = Modifier.size(Dimens.star))
+                    Icon(message.icon, contentDescription = null, tint = tone.icon, modifier = Modifier.size(Dimens.star))
                 }
-                Text(message.text, style = CastorTheme.type.bodyStrong, maxLines = 3, overflow = TextOverflow.Ellipsis)
+                Text(
+                    message.text,
+                    style = CastorTheme.type.bodyStrong.copy(color = CastorColors.Burnt),
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -150,3 +166,6 @@ private fun hintText(
                 ?: stringResource(Res.string.hint_wrong)
         Hint.None -> stringResource(Res.string.hint_none)
     }
+
+private const val MARK_FROM = 0.16f
+private const val MARK_SPAN = 0.6f

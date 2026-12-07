@@ -1,14 +1,11 @@
 package dev.kevin.kevcastor.ui.components
 
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -16,7 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -25,7 +23,10 @@ import androidx.compose.ui.unit.Dp
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.Dimens
 
-/** Bouton rond à icône (pause, réglages, carnet), cible de 48 dp au moins. */
+/**
+ * Bouton à icône en rondin coupé (pause, réglages, carnet, retour) : la tranche d'une bûche, ses cernes,
+ * l'icône gravée au fer au milieu. Cible de 48 dp au moins.
+ */
 @Composable
 fun RoundIconButton(
     icon: ImageVector,
@@ -34,8 +35,7 @@ fun RoundIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     size: Dp = Dimens.iconButton,
-    background: Color = CastorColors.Paper,
-    tint: Color = CastorColors.Ink,
+    tint: Color = CastorColors.Burnt,
 ) {
     val feedback = LocalUiFeedback.current
     val interaction = remember { MutableInteractionSource() }
@@ -49,10 +49,11 @@ fun RoundIconButton(
                     scaleX = scale
                     scaleY = scale
                 }.alpha(if (enabled) 1f else DISABLED_ALPHA)
-                .clip(CircleShape)
-                .background(background)
-                .border(Dimens.border, CastorColors.SandLine, CircleShape)
-                .clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
+                .drawBehind {
+                    val area = this.size
+                    val r = area.minDimension / 2 * SLICE
+                    drawLogSlice(Offset(area.width / 2, area.height / 2 - r * LIFT), r, seed = contentDescription.length)
+                }.clickable(interactionSource = interaction, indication = null, enabled = enabled, role = Role.Button) {
                     feedback()
                     onClick()
                 },
@@ -63,4 +64,6 @@ fun RoundIconButton(
 }
 
 private const val PRESSED_SCALE = 0.9f
+private const val SLICE = 0.96f
+private const val LIFT = 0.04f
 private const val DISABLED_ALPHA = 0.4f

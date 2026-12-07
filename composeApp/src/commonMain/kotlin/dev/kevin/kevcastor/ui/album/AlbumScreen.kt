@@ -1,17 +1,15 @@
 package dev.kevin.kevcastor.ui.album
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -19,10 +17,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -44,8 +43,11 @@ import dev.kevin.kevcastor.resources.album_title
 import dev.kevin.kevcastor.resources.back
 import dev.kevin.kevcastor.resources.stars
 import dev.kevin.kevcastor.ui.components.CastorIcons
+import dev.kevin.kevcastor.ui.components.Dam
 import dev.kevin.kevcastor.ui.components.MenuScaffold
-import dev.kevin.kevcastor.ui.components.ProgressPill
+import dev.kevin.kevcastor.ui.components.Wood
+import dev.kevin.kevcastor.ui.components.drawLogSlice
+import dev.kevin.kevcastor.ui.components.plank
 import dev.kevin.kevcastor.ui.text.stageName
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.CastorTheme
@@ -72,31 +74,47 @@ fun AlbumScreenContent(
             Modifier.verticalScroll(rememberScrollState()).padding(bottom = Spacing.xl),
             verticalArrangement = Arrangement.spacedBy(Spacing.m),
         ) {
-            Text(
+            Notice(
                 pluralStringResource(Res.plurals.stars, state.stars, state.stars) + " · " +
                     pluralStringResource(Res.plurals.album_best_streak, state.bestStreak, state.bestStreak),
-                style = CastorTheme.type.bodyStrong,
             )
             state.stages.forEach { Stage(it) }
             if (state.beyond > 0) {
-                Text(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond), style = CastorTheme.type.body)
+                Notice(pluralStringResource(Res.plurals.album_beyond, state.beyond, state.beyond))
             }
         }
     }
 }
 
+/** Une ligne gravée sur une planchette écorcée, posée sur l'eau entre les pages du carnet. */
+@Composable
+private fun Notice(text: String) {
+    Text(
+        text,
+        style = CastorTheme.type.bodyStrong.copy(color = CastorColors.Burnt),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .plank(Wood.BARK, seed = text.length, nails = 1)
+                .padding(start = Spacing.xl, end = Spacing.xl, top = Spacing.s, bottom = Spacing.s + Dimens.plankThickness),
+    )
+}
+
 @Composable
 private fun Stage(card: StageCard) {
     val reached = card.won > 0 || card.current
-    val shape = RoundedCornerShape(Dimens.cardRadius)
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(if (reached) CastorColors.Paper else CastorColors.SandDeep)
-            .border(Dimens.border, if (card.current) CastorColors.Action else CastorColors.SandLine, shape)
-            .padding(Spacing.m)
-            .testTag("etang-${card.index}"),
+            .plank(if (reached) Wood.LOG else Wood.DEEP, seed = card.index)
+            .then(if (card.current) Modifier.drawBehind { drawCurrentMark() } else Modifier)
+            .padding(
+                start = Spacing.l + Spacing.xs,
+                end = Spacing.l + Spacing.xs,
+                top = Spacing.m,
+                bottom =
+                    Spacing.m + Dimens.plankThickness,
+            ).testTag("etang-${card.index}"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
@@ -104,7 +122,12 @@ private fun Stage(card: StageCard) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             Text(stringResource(stageName(card.index)), style = CastorTheme.type.heading)
             if (reached) {
-                ProgressPill(card.won / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth())
+                Dam(
+                    card.won.coerceAtMost(Campaign.STAGE),
+                    Campaign.STAGE,
+                    stringResource(Res.string.album_progress, card.won, Campaign.STAGE),
+                    Modifier.fillMaxWidth().height(Dimens.damSmall),
+                )
                 Text(
                     stringResource(Res.string.album_progress, card.won, Campaign.STAGE) + " · " +
                         pluralStringResource(Res.plurals.stars, card.stars, card.stars),
@@ -117,12 +140,21 @@ private fun Stage(card: StageCard) {
     }
 }
 
-/** Le tampon de l'étang : un pont sur l'eau à l'encre de sa couleur une fois gagné, un cadenas sinon. */
+/**
+ * Le tampon de l'étang, frappé sur une tranche de rondin : un pont sur l'eau à l'encre de sa couleur une
+ * fois gagné, un cadenas gravé sinon.
+ */
 @Composable
 private fun Stamp(card: StageCard) {
     val ink = CastorColors.Stages[card.index % CastorColors.Stages.size]
     val label = stringResource(if (card.stamped) Res.string.album_stamp_done else Res.string.album_stamp_todo)
-    Box(Modifier.size(Dimens.stamp).semantics { contentDescription = label }, contentAlignment = Alignment.Center) {
+    Box(
+        Modifier
+            .size(Dimens.stamp)
+            .drawBehind { drawLogSlice(center, size.minDimension / 2, seed = card.index) }
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
         if (card.stamped) {
             Canvas(Modifier.size(Dimens.stamp).rotate(STAMP_TILT).clearAndSetSemantics {}) {
                 val r = size.minDimension / 2
@@ -145,11 +177,19 @@ private fun Stamp(card: StageCard) {
                 }
             }
         } else {
-            Icon(CastorIcons.Lock, contentDescription = null, tint = CastorColors.InkFaint, modifier = Modifier.size(Dimens.icon))
+            Icon(CastorIcons.Lock, contentDescription = null, tint = CastorColors.Burnt, modifier = Modifier.size(Dimens.icon))
         }
     }
 }
 
+/** L'étang en cours : un trait de soleil gravé le long du bord gauche de sa planche. */
+private fun DrawScope.drawCurrentMark() {
+    val w = Dimens.markWidth.toPx()
+    drawRect(CastorColors.Sun, Offset(Dimens.markWidth.toPx(), size.height * MARK_FROM), Size(w, size.height * MARK_SPAN))
+}
+
+private const val MARK_FROM = 0.15f
+private const val MARK_SPAN = 0.6f
 private const val STAMP_TILT = -12f
 private const val OUTER = 0.9f
 private const val INNER = 0.72f

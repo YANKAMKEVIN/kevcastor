@@ -8,29 +8,31 @@ import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 import dev.kevin.kevcastor.ui.theme.CastorColors
 
-/** Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). */
+/**
+ * Icônes du jeu, en traits arrondis (dessinées en code : aucune dépendance d'icônes). Les arcs écrivent
+ * leurs drapeaux en entier (`0 0 1`) : le lecteur de tracés de Compose ne lit pas les drapeaux collés.
+ */
 object CastorIcons {
     val Back: ImageVector by lazy { stroke("retour", "M15 18l-6-6 6-6", mirrored = true) }
     val Pause: ImageVector by lazy { stroke("pause", "M9 6v12", "M15 6v12") }
-    val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10a6 6 0 010 12h-3") }
+    val Undo: ImageVector by lazy { stroke("annuler", "M9 14L4 9l5-5", "M4 9h10a6 6 0 0 1 0 12h-3") }
     val Hint: ImageVector by lazy {
-        stroke("indice", "M9 18h6", "M10 21h4", "M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.800 1-2.5A6 6 0 0012 3z")
+        stroke("indice", "M9 18h6", "M10 21h4", "M12 3a6 6 0 0 0 -4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z")
     }
-    val Restart: ImageVector by lazy { stroke("recommencer", "M20 11a8 8 0 10-2.300 6.300", "M20 4v7h-7") }
+    val Restart: ImageVector by lazy { stroke("recommencer", "M20 11a8 8 0 1 0 -2.3 6.3", "M20 4v7h-7") }
     val Settings: ImageVector by lazy {
         stroke(
             "reglages",
-            "M12 15a3 3 0 100-6 3 3 0 000 6z",
-            "M19.400 13a7.600 7.600 0 000-2l2-1.500-2-3.500-2.400 1a7.600 7.600 0" +
-                " 00-1.700-1L15 3.500h-4l-.300 2.500a7.600 7.600 0 00-1.700 1" +
-                "l-2.400-1-2 3.500 2 1.500a7.600 7.600 0 000 2l-2 1.500 2 3.500 2.400-1a7.600" +
-                " 7.600 0 001.700 1l.300 2.500h4l.300-2.500a7.600 7.600 0 001.700-1" +
-                "l2.400 1 2-3.500z",
+            "M12 15a3 3 0 1 0 0 -6 3 3 0 0 0 0 6z",
+            "M19.4 13a7.6 7.6 0 0 0 0 -2l2-1.5-2-3.5-2.4 1a7.6 7.6 0 0 0 -1.7 -1" +
+                "L15 3.5h-4l-.3 2.5a7.6 7.6 0 0 0 -1.7 1l-2.4-1-2 3.5 2 1.5a7.6 7.6 0 0 0 0 2" +
+                "l-2 1.5 2 3.5 2.4-1a7.6 7.6 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7.6 7.6 0 0 0 1.7 -1" +
+                "l2.4 1 2-3.5z",
         )
     }
-    val Album: ImageVector by lazy { stroke("carnet", "M6 3h11a2 2 0 012 2v16H8a2 2 0 01-2-2z", "M6 17h13", "M10 7h5", "M10 11h5") }
+    val Album: ImageVector by lazy { stroke("carnet", "M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1 -2 -2z", "M6 17h13", "M10 7h5", "M10 11h5") }
     val Lock: ImageVector by lazy {
-        stroke("cadenas", "M7 11h10a2 2 0 012 2v6a2 2 0 01-2 2H7a2 2 0 01-2-2v-6a2 2 0 012-2z", "M8 11V7a4 4 0 018 0v4")
+        stroke("cadenas", "M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2H7a2 2 0 0 1 -2 -2v-6a2 2 0 0 1 2 -2z", "M8 11V7a4 4 0 0 1 8 0v4")
     }
     val Check: ImageVector by lazy { stroke("fait", "M5 12.500l4.500 4.500L19 7.500") }
 

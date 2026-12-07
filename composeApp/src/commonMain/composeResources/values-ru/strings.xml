@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Продолжить уровень %1$d</string>
+    <string name="home_play">Строить мост</string>
     <string name="home_daily_locked">Пруд дня — с уровня %1$d</string>
     <string name="home_daily_done">Пруд дня пройден</string>
     <string name="home_daily_pitch">Один пруд в день, один для всех</string>

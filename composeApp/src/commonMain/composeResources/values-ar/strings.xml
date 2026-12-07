@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">متابعة المستوى %1$d</string>
+    <string name="home_play">ابنِ الجسر</string>
     <string name="home_daily_locked">بركة اليوم ابتداءً من المستوى %1$d</string>
     <string name="home_daily_done">أُنجزت بركة اليوم</string>
     <string name="home_daily_pitch">بركة كل يوم، هي نفسها للجميع</string>

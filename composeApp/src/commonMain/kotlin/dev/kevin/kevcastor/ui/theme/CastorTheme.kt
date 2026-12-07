@@ -6,22 +6,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/** Thème du jeu : crème, encre brune, orange latérite pour agir ; Material 3 pour les composants système. */
+/** Thème du jeu : planches de bois sur la rivière, lettres gravées au fer ; Material 3 pour les composants système. */
 @Composable
 fun CastorTheme(content: @Composable () -> Unit) {
     val scheme =
         lightColorScheme(
-            primary = CastorColors.Action,
-            onPrimary = CastorColors.White,
+            primary = CastorColors.Bark,
+            onPrimary = CastorColors.Burnt,
             secondary = CastorColors.Sun,
             onSecondary = CastorColors.Ink,
-            background = CastorColors.Sand,
-            onBackground = CastorColors.Ink,
-            surface = CastorColors.Paper,
-            onSurface = CastorColors.Ink,
-            surfaceVariant = CastorColors.SandDeep,
-            onSurfaceVariant = CastorColors.InkSoft,
-            outline = CastorColors.SandLine,
+            background = CastorColors.River,
+            onBackground = CastorColors.Bark,
+            surface = CastorColors.Log,
+            onSurface = CastorColors.Bark,
+            surfaceVariant = CastorColors.LogDeep,
+            onSurfaceVariant = CastorColors.Bark,
+            outline = CastorColors.LogDeep,
             error = CastorColors.Danger,
         )
     MaterialTheme(colorScheme = scheme) {

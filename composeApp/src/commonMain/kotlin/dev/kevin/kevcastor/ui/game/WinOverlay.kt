@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -33,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.min
+import androidx.compose.ui.unit.sp
 import dev.kevin.kevcastor.domain.campaign.Campaign
 import dev.kevin.kevcastor.game.GameEvent
 import dev.kevin.kevcastor.game.GameMode
@@ -50,15 +52,18 @@ import dev.kevin.kevcastor.resources.win_perfect
 import dev.kevin.kevcastor.resources.win_unlock
 import dev.kevin.kevcastor.resources.win_with_hints
 import dev.kevin.kevcastor.ui.components.AppButton
+import dev.kevin.kevcastor.ui.components.BurntText
 import dev.kevin.kevcastor.ui.components.ButtonStyle
 import dev.kevin.kevcastor.ui.components.CastorIcons
+import dev.kevin.kevcastor.ui.components.Dam
 import dev.kevin.kevcastor.ui.components.LocalAnimated
 import dev.kevin.kevcastor.ui.components.MAX_STARS
 import dev.kevin.kevcastor.ui.components.Mascot
 import dev.kevin.kevcastor.ui.components.Mood
-import dev.kevin.kevcastor.ui.components.OutlinedText
 import dev.kevin.kevcastor.ui.components.Panel
-import dev.kevin.kevcastor.ui.components.ProgressPill
+import dev.kevin.kevcastor.ui.components.Wood
+import dev.kevin.kevcastor.ui.components.damBuilt
+import dev.kevin.kevcastor.ui.components.plank
 import dev.kevin.kevcastor.ui.text.label
 import dev.kevin.kevcastor.ui.text.stageName
 import dev.kevin.kevcastor.ui.text.victoryTitle
@@ -115,13 +120,17 @@ fun WinOverlay(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(Spacing.m, Alignment.CenterVertically),
             ) {
-                OutlinedText(
+                BurntText(
                     stringResource(victoryTitle(overlay.title)),
                     CastorTheme.type.display,
-                    CastorColors.Ink,
-                    Modifier.semantics { heading() },
-                    fill = Brush.verticalGradient(listOf(CastorColors.White, CastorColors.Sun)),
-                    outlineWidth = Dimens.titleOutline,
+                    Modifier
+                        .widthIn(max = Dimens.menuMaxWidth)
+                        .plank(Wood.BARK, seed = overlay.title)
+                        .padding(horizontal = Spacing.xl, vertical = Spacing.s)
+                        .padding(bottom = Dimens.plankThickness)
+                        .semantics { heading() },
+                    maxLines = 2,
+                    autoSize = TextAutoSize.StepBased(minFontSize = MIN_TITLE, maxFontSize = CastorTheme.type.display.fontSize),
                 )
                 Mascot(victoryPose(overlay.title), Modifier.size(min(Dimens.mascot, screen * MASCOT_SHARE)))
                 Stars(overlay.stars, shown)
@@ -158,7 +167,7 @@ private fun NextButtons(
                 stringResource(Res.string.pause_home),
                 { onEvent(GameEvent.HomeClicked) },
                 Modifier.testTag("victoire-accueil"),
-                ButtonStyle.GHOST,
+                ButtonStyle.SECONDARY,
                 small = true,
             )
         }
@@ -185,7 +194,7 @@ private fun Stars(
             Icon(
                 CastorIcons.Star,
                 contentDescription = null,
-                tint = if (lit) CastorColors.Sun else CastorColors.White.copy(alpha = EMPTY_STAR),
+                tint = if (lit) CastorColors.Sun else CastorColors.Bark.copy(alpha = EMPTY_STAR),
                 modifier =
                     Modifier.size(starSize(i)).graphicsLayer {
                         scaleX = scale.value
@@ -246,9 +255,20 @@ private fun Rewards(
                 modifier = Modifier.fillMaxWidth().reveal(2).testTag("coffre"),
             )
         overlay.toChest > 0 -> {
-            ProgressPill((Campaign.STAGE - overlay.toChest) / Campaign.STAGE.toFloat(), Modifier.fillMaxWidth().reveal(2))
+            val chest = pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest)
+            Box(Modifier.fillMaxWidth().reveal(2), contentAlignment = Alignment.Center) {
+                Dam(
+                    damBuilt(overlay.toChest, Campaign.STAGE),
+                    Campaign.STAGE,
+                    chest,
+                    Modifier.size(
+                        Dimens.damWidth,
+                        Dimens.damSmall + Spacing.m,
+                    ),
+                )
+            }
             Text(
-                pluralStringResource(Res.plurals.chest_in, overlay.toChest, overlay.toChest),
+                chest,
                 style = CastorTheme.type.label,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().reveal(2),
@@ -264,3 +284,4 @@ private const val MASCOT_SHARE = 0.2f
 private const val POP_FROM = 0.2f
 private const val EMPTY_STAR = 0.35f
 private const val SIDE_STAR = 0.8f
+private val MIN_TITLE = 22.sp

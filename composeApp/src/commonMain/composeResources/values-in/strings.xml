@@ -4,6 +4,7 @@
 
     <!-- Accueil -->
     <string name="home_resume">Lanjutkan level %1$d</string>
+    <string name="home_play">Bangun jembatan</string>
     <string name="home_daily_locked">Kolam harian mulai level %1$d</string>
     <string name="home_daily_done">Kolam harian selesai</string>
     <string name="home_daily_pitch">Satu kolam setiap hari, sama untuk semua</string>
