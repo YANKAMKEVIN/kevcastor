@@ -109,15 +109,16 @@ private fun DrawScope.drawBranch() {
     val w = size.width * BRANCH_LONG
     val left = Offset(center.x - w / 2, center.y - h / 2)
     rotate(BRANCH_TILT) {
-        // Le rameau, derrière la branche.
+        // Le rameau, derrière la branche, et sa feuille au bout.
+        val tip = Offset(center.x + w * TWIG_TO, center.y - h * TWIG_RISE)
         val twig =
             Path().apply {
-                moveTo(center.x + w * TWIG_FROM, center.y - h * 0.2f)
-                quadraticTo(center.x + w * TWIG_BEND, center.y - h * 1.1f, center.x + w * TWIG_TO, center.y - h * 1.3f)
+                moveTo(center.x + w * TWIG_FROM, center.y)
+                quadraticTo(center.x + w * TWIG_BEND, center.y - h * TWIG_RISE, tip.x, tip.y)
             }
         drawPath(twig, CastorColors.Log, style = Stroke(h * TWIG_WIDTH, cap = StrokeCap.Round))
         val leaf = Size(h * LEAF_W, h * LEAF_H)
-        drawOval(CastorColors.Reed, Offset(center.x + w * TWIG_TO - leaf.width / 2, center.y - h * 1.3f - leaf.height), leaf)
+        drawOval(CastorColors.Reed, Offset(tip.x, tip.y - leaf.height / 2), leaf)
         drawRoundRect(CastorColors.Log, left + Offset(0f, h * DROP), Size(w, h), CornerRadius(h / 2))
         drawRoundRect(CastorColors.Bark, left, Size(w, h), CornerRadius(h / 2))
         // Les lambeaux d'écorce restés aux deux bouts, et le fil du bois pelé.
@@ -158,10 +159,11 @@ private const val BRANCH_TILT = -8f
 private const val DROP = 0.1f
 private const val TWIG_FROM = 0.1f
 private const val TWIG_BEND = 0.2f
-private const val TWIG_TO = 0.34f
+private const val TWIG_TO = 0.3f
+private const val TWIG_RISE = 0.8f
 private const val TWIG_WIDTH = 0.16f
-private const val LEAF_W = 0.38f
-private const val LEAF_H = 0.5f
+private const val LEAF_W = 0.5f
+private const val LEAF_H = 0.3f
 private const val BARK_END = 0.55f
 private const val GRAIN = 0.07f
 private const val PEBBLE_W = 0.92f

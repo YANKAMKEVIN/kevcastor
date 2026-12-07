@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
 import dev.kevin.kevcastor.domain.model.Fault
 import dev.kevin.kevcastor.domain.model.GameState
 import dev.kevin.kevcastor.domain.session.Hint
@@ -93,7 +94,7 @@ fun MessageStrip(
                         val mark = Dimens.markWidth.toPx()
                         drawRect(tone.mark, Offset(Dimens.markInset.toPx(), size.height * MARK_FROM), Size(mark, size.height * MARK_SPAN))
                     }.padding(
-                        start = Spacing.xl + Spacing.s,
+                        start = Spacing.xl + Spacing.xs,
                         end = Spacing.l + Spacing.xs,
                         top = Spacing.xxs,
                         bottom =
@@ -108,7 +109,12 @@ fun MessageStrip(
                 }
                 Text(
                     message.text,
-                    style = CastorTheme.type.bodyStrong.copy(color = CastorColors.Burnt),
+                    style =
+                        CastorTheme.type.bodyStrong.copy(
+                            color = CastorColors.Burnt,
+                            fontSize = MESSAGE_SIZE,
+                            lineHeight = MESSAGE_LINE,
+                        ),
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -169,3 +175,5 @@ private fun hintText(
 
 private const val MARK_FROM = 0.16f
 private const val MARK_SPAN = 0.6f
+private val MESSAGE_SIZE = 15.sp
+private val MESSAGE_LINE = 20.sp

@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.unit.dp
 import dev.kevin.kevcastor.ui.theme.CastorColors
 import dev.kevin.kevcastor.ui.theme.Dimens
 
@@ -54,7 +55,7 @@ fun DrawScope.drawPlank(
     nails: Int = 2,
     thickness: Float = Dimens.plankThickness.toPx(),
 ) {
-    val corner = CornerRadius(size.height * CORNER)
+    val corner = CornerRadius((size.height * CORNER).coerceAtMost(CORNER_MAX.dp.toPx()))
     val face = Size(size.width, (size.height - thickness).coerceAtLeast(1f))
     drawRoundRect(wood.edge, topLeft + Offset(0f, thickness), face, corner)
     drawRoundRect(wood.face, topLeft, face, corner)
@@ -147,6 +148,34 @@ fun DrawScope.drawLogSlice(
 }
 
 /**
+ * Un panneau de planches couchées de [Dimens.deckPlank] et demi, jointes et clouées aux quatre coins,
+ * sur toute la surface : le support des textes (pause, victoire, réglages, carnet).
+ */
+fun DrawScope.drawBoard(
+    wood: Wood,
+    seed: Int = 0,
+) {
+    val thickness = Dimens.plankThickness.toPx()
+    val face = Size(size.width, (size.height - thickness).coerceAtLeast(1f))
+    val corner = CornerRadius(CORNER_MAX.dp.toPx())
+    drawRoundRect(wood.edge, Offset(0f, thickness), face, corner)
+    drawRoundRect(wood.face, Offset.Zero, face, corner)
+    val plank = Dimens.deckPlank.toPx() * BOARD_PLANK
+    val rows = (face.height / plank).toInt().coerceAtLeast(1)
+    val row = face.height / rows
+    for (i in 0 until rows) {
+        val y = i * row
+        drawGrain(Offset(0f, y), Size(face.width, row), wood, seed + i)
+        if (i > 0) drawLine(wood.edge, Offset(0f, y), Offset(face.width, y), strokeWidth = SEAM)
+    }
+    val inset = Dimens.nailInset.toPx()
+    listOf(inset, face.height - inset).forEach { y ->
+        drawNail(Offset(inset, y))
+        drawNail(Offset(face.width - inset, y))
+    }
+}
+
+/**
  * Un ponton de planches de bois [wood] couchées, de [top] à [bottom] sur toute la largeur, jointes
  * de bois foncé et clouées sur deux traverses.
  */
@@ -171,6 +200,8 @@ fun DrawScope.drawDeck(
 }
 
 private const val CORNER = 0.12f
+private const val CORNER_MAX = 6
+private const val BOARD_PLANK = 1.5f
 private const val END_ALPHA = 0.55f
 private const val END_SPAN = 0.07f
 private const val SHINE_ALPHA = 0.22f

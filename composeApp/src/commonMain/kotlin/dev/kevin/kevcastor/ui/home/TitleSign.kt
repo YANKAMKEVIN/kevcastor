@@ -43,7 +43,7 @@ fun TitleSign(
             .widthIn(max = Dimens.signWidth)
             .fillMaxWidth()
             .drawBehind { drawPosts() }
-            .padding(bottom = if (compact) Spacing.l else Spacing.xl),
+            .padding(bottom = if (compact) Spacing.xl else Spacing.xxl),
         contentAlignment = Alignment.TopCenter,
     ) {
         BurntText(

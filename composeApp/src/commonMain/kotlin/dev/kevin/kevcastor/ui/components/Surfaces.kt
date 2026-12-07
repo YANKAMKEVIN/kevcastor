@@ -65,29 +65,11 @@ fun Panel(
 ) {
     Column(
         modifier
-            .drawBehind { drawBoard(Wood.LOG) }
+            .drawBehind { drawBoard(Wood.LOG, seed = (size.height / SEED_STEP).toInt()) }
             .padding(horizontal = Spacing.l + Spacing.xs, vertical = Spacing.l),
         verticalArrangement = Arrangement.spacedBy(Spacing.s),
         content = content,
     )
-}
-
-/** Un panneau : chant foncé, planches couchées de [Dimens.deckPlank], quatre clous aux coins. */
-private fun DrawScope.drawBoard(wood: Wood) {
-    val thickness = Dimens.plankThickness.toPx()
-    val face = Size(size.width, size.height - thickness)
-    drawPlank(Offset.Zero, Size(size.width, size.height), wood, seed = (size.height / 3).toInt(), nails = 0)
-    val plank = Dimens.deckPlank.toPx() * BOARD_PLANK
-    var y = plank
-    while (y < face.height - plank / 2) {
-        drawLine(wood.edge, Offset(0f, y), Offset(size.width, y), strokeWidth = SEAM)
-        y += plank
-    }
-    val inset = Dimens.nailInset.toPx()
-    listOf(inset, face.height - inset).forEach { ny ->
-        drawNail(Offset(inset, ny))
-        drawNail(Offset(size.width - inset, ny))
-    }
 }
 
 /**
@@ -167,5 +149,4 @@ fun StarRow(
 }
 
 const val MAX_STARS = 3
-private const val BOARD_PLANK = 1.4f
-private const val SEAM = 2f
+private const val SEED_STEP = 40f
