@@ -116,7 +116,7 @@ private fun DrawScope.drawBranch() {
                 moveTo(center.x + w * TWIG_FROM, center.y)
                 quadraticTo(center.x + w * TWIG_BEND, center.y - h * TWIG_RISE, tip.x, tip.y)
             }
-        drawPath(twig, CastorColors.Log, style = Stroke(h * TWIG_WIDTH, cap = StrokeCap.Round))
+        drawPath(twig, CastorColors.BarkEdge, style = Stroke(h * TWIG_WIDTH, cap = StrokeCap.Round))
         val leaf = Size(h * LEAF_W, h * LEAF_H)
         drawOval(CastorColors.Reed, Offset(tip.x, tip.y - leaf.height / 2), leaf)
         drawRoundRect(CastorColors.Log, left + Offset(0f, h * DROP), Size(w, h), CornerRadius(h / 2))
