@@ -82,6 +82,7 @@ private fun BoxWithConstraintsScope.Portrait(
     bob: () -> Float,
 ) {
     val buttonTop = maxHeight * BUTTON_AT
+    val mascot = min(Dimens.mascotHome, maxHeight * MASCOT_SHARE)
     Column(Modifier.fillMaxWidth().height(deckTop), horizontalAlignment = Alignment.CenterHorizontally) {
         HomeHeader(state, onEvent)
         Column(
@@ -90,7 +91,7 @@ private fun BoxWithConstraintsScope.Portrait(
             verticalArrangement = Arrangement.spacedBy(Spacing.s, Alignment.CenterVertically),
         ) {
             TitleSign(stringResource(Res.string.app_title))
-            DamSite(state, min(Dimens.mascotHome, maxHeight * MASCOT_SHARE))
+            DamSite(state, mascot)
         }
     }
     Column(
@@ -111,6 +112,7 @@ private fun BoxWithConstraintsScope.Landscape(
     deckTop: Dp,
     bob: () -> Float,
 ) {
+    val mascot = min(Dimens.mascotHome, maxHeight * MASCOT_SHARE_LANDSCAPE)
     Column(Modifier.fillMaxWidth().height(deckTop)) {
         HomeHeader(state, onEvent)
         Row(
@@ -119,7 +121,7 @@ private fun BoxWithConstraintsScope.Landscape(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             TitleSign(stringResource(Res.string.app_title), Modifier.weight(1f), compact = true)
-            DamSite(state, min(Dimens.mascotHome, maxHeight * MASCOT_SHARE_LANDSCAPE), Modifier.weight(1f))
+            DamSite(state, mascot, Modifier.weight(1f))
         }
     }
     Row(
